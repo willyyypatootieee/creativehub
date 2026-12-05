@@ -1,76 +1,14 @@
-
 @extends('layouts.app')
 
-@section('styles')
-    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
-@endsection
+@section('styles')<link rel="stylesheet" href="{{ asset('css/home.css') }}">@endsection
 
 @section('content')
-
-<section class="hero-section">
-    <div class="hero-content">
-        <span class="hero-label">CREATIVEHUB MARKETPLACE</span>
-
-        <h1>
-            Bring Your Creative
-            <span>Ideas to Life.</span>
-        </h1>
-
-        <p>
-            Temukan talenta kreatif dan layanan profesional
-            untuk membantu mewujudkan ide terbaikmu.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="{{ route('products.index') }}" class="btn-primary">
-                Explore Services
-            </a>
-
-            <a href="{{ route('buyer.dashboard') }}" class="btn-secondary">
-                My Dashboard
-            </a>
-        </div>
-    </div>
-</section>
-
-<section class="home-services">
-    <div class="home-section-heading">
-        <span>OUR SERVICES</span>
-        <h2>Explore Creative Services</h2>
-        <p>Temukan layanan yang sesuai dengan kebutuhanmu.</p>
-    </div>
-
-    <div class="home-service-grid">
-        <div class="home-service-card">
-            <h3>Graphic Design</h3>
-            <p>Desain visual untuk kebutuhan brand dan bisnis.</p>
-        </div>
-
-        <div class="home-service-card">
-            <h3>Video Editing</h3>
-            <p>Produksi dan editing video kreatif.</p>
-        </div>
-
-        <div class="home-service-card">
-            <h3>Motion Graphics</h3>
-            <p>Animasi visual untuk konten digital.</p>
-        </div>
-    </div>
-
-    <div class="home-explore">
-        <a href="{{ route('products.index') }}">
-            Explore All Services →
-        </a>
-    </div>
-</section>
-
-<section class="home-cta">
-    <h2>Ready to Start Your Creative Journey?</h2>
-    <p>Temukan layanan kreatif terbaik hanya di CreativeHub.</p>
-
-    <a href="{{ route('products.index') }}" class="btn-primary">
-        Get Started
-    </a>
-</section>
-
+<main class="market-home">
+    <section class="hero-section"><div class="hero-copy"><p class="kicker">KREATIFHUB / TALENTA INDEPENDEN TERPILIH</p><h1>Buat sesuatu<br><em>yang layak</em><br>dibicarakan.</h1><p class="hero-lede">Marketplace kreatif untuk orang yang peduli pada rasa sebuah karya, bukan hanya seberapa cepat karya itu selesai.</p><div class="hero-buttons"><a href="{{ route('products.index') }}" class="btn-primary">Jelajahi karya <i data-lucide="arrow-up-right"></i></a><a href="{{ route('register') }}" class="text-link">Mulai menjual <i data-lucide="arrow-right"></i></a></div><div class="hero-meta"><span>01 — Temukan yang istimewa</span><span>02 — Wujudkan idenya</span></div></div><div class="hero-collage"><div class="collage-square square-a"><span>DUNIA<br>MEREK</span></div><div class="collage-square square-b"><i data-lucide="sparkles"></i></div><div class="collage-stamp">EKONOMI<br>KREATIF<br>2026</div><p class="collage-caption">Talenta independen pilihan<br>untuk karya yang punya sudut pandang.</p></div></section>
+    <section class="manifesto"><p class="kicker">BUKAN DIREKTORI. SEBUAH PILIHAN.</p><h2>Karya hebat hadir saat <span>selera</span> bertemu kepercayaan.</h2><div><p>KreatifHub memberi bisnis yang ingin tahu cara lebih manusiawi untuk menemukan spesialis. Tanpa bising dan tanpa tab tanpa akhir. Hanya orang-orang dengan perspektif dan kemampuan mengeksekusinya.</p><a href="{{ route('users.index') }}" class="text-link">Kenali kolektif kami <i data-lucide="arrow-up-right"></i></a></div></section>
+    <section class="featured-work"><header><p class="kicker">TITIK MULAI</p><h2>Apa yang ingin kamu buat?</h2></header><div class="work-rail"><a href="{{ route('products.index') }}" class="work-tile tile-violet"><span>01</span><i data-lucide="pen-tool"></i><h3>Merek yang punya nyawa.</h3><p>Identitas, kemasan, dan kampanye.</p></a><a href="{{ route('products.index') }}" class="work-tile tile-lime"><span>02</span><i data-lucide="clapperboard"></i><h3>Cerita yang bergerak.</h3><p>Film, animasi, dan edit sosial.</p></a><a href="{{ route('products.index') }}" class="work-tile tile-coral"><span>03</span><i data-lucide="code-2"></i><h3>Rumah digital.</h3><p>Website, toko, dan produk digital.</p></a></div></section>
+    <section class="process-section"><div class="process-head"><p class="kicker">CARA KERJANYA</p><h2>Lebih sedikit mencari.<br>Lebih banyak berkarya.</h2></div><ol><li><span>01</span><div><h3>Pilih kebutuhanmu</h3><p>Mulai dari layanan yang jelas atau temukan orang yang karyanya langsung berbicara.</p></div></li><li><span>02</span><div><h3>Ngobrol dengan manusia</h3><p>Bagikan proses yang belum rapi, selaraskan detail penting, lalu bangun momentum.</p></div></li><li><span>03</span><div><h3>Rilis karya terbaikmu</h3><p>Berkolaborasi dengan jelas, lalu rayakan hasilnya bersama.</p></div></li></ol></section>
+    <section class="home-cta"><p class="kicker">KOLABORATOR BERIKUTNYA ADA DI SINI</p><h2>Bawa brief-nya.<br>Kami bawa orang briliannya.</h2><a href="{{ route('register') }}" class="btn-light">Buat akunmu <i data-lucide="arrow-up-right"></i></a></section>
+</main>
+<script src="https://unpkg.com/lucide@latest"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script><script>lucide.createIcons();gsap.registerPlugin(ScrollTrigger);gsap.from('.hero-copy > *',{y:28,opacity:0,stagger:.12,duration:.8,ease:'power3.out'});gsap.from('.hero-collage > *',{scale:.85,opacity:0,stagger:.15,duration:.9,delay:.25,ease:'back.out(1.3)'});gsap.to('.collage-stamp',{rotation:374,duration:18,repeat:-1,ease:'none'});document.querySelectorAll('.work-tile,.process-section li,.manifesto').forEach((el)=>{gsap.from(el,{y:32,opacity:0,duration:.7,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}})});</script>
 @endsection
