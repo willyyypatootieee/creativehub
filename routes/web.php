@@ -86,3 +86,15 @@ Route::get('/buyer/reviews', function () {
 Route::get('/buyer/settings', function () {
     return view('buyer.settings');
 })->name('buyer.settings');
+
+Route::get('/', function () {
+    return view('home');
+})->name('home');
+
+Route::get('/login', function () {
+    return view('auth.login');
+})->name('login');
+
+Route::get('/buyer/listings', function () {
+    return view('buyer.listings');
+})->name('buyer.listings');

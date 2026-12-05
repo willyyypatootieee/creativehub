@@ -308,3 +308,41 @@
 .settings-button:hover {
     background: #5f4a91;
 }
+
+.listing-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    margin-top: 15px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+}
+
+.listing-item h4 {
+    margin-bottom: 8px;
+}
+
+.listing-item p {
+    color: #777;
+    margin-bottom: 8px;
+}
+
+.listing-item span {
+    font-weight: 600;
+}
+
+.listing-status {
+    color: #23864b;
+    background: #e7f7ed;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.dashboard-sidebar a.active {
+    background: #7560a8;
+    color: #fff;
+    border-radius: 8px;
+}

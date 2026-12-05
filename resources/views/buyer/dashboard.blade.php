@@ -13,13 +13,25 @@
 
         <p class="sidebar-label">MENU</p>
 
-        <a href="{{ route('buyer.dashboard') }}" class="active">
+       <a href="{{ route('buyer.dashboard') }}" class="active">
             Overview
         </a>
-        <a href="#listings">My Listings</a>
-        <a href="#messages">Messages</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#settings">Settings</a>
+
+        <a href="{{ route('buyer.listings') }}">
+            My Listings
+        </a>
+
+        <a href="{{ route('buyer.messages') }}">
+            Messages
+        </a>
+
+        <a href="{{ route('buyer.reviews') }}">
+            Reviews
+        </a>
+
+        <a href="{{ route('buyer.settings') }}">
+            Settings
+        </a>
     </aside>
 
     <main class="buyer-main">
