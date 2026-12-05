@@ -1,6 +1,10 @@
 
 @extends('layouts.app')
 
+@section('styles')
+    <link rel="stylesheet" href="{{ asset('css/products.css') }}">
+@endsection
+
 @section('content')
 <section class="products-page">
     <div class="products-header">
@@ -50,7 +54,8 @@
 
                     <div class="product-bottom">
                         <strong>{{ $product['price'] }}</strong>
-                        <a href="#" class="detail-button">
+                        <a href="{{ route('products.show', $loop->iteration) }}"
+                        class="detail-button">
                             Lihat Detail
                         </a>
                     </div>
