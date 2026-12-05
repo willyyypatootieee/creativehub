@@ -78,3 +78,11 @@ Route::get('/buyer/dashboard', function () {
 Route::get('/buyer/messages', function () {
     return view('buyer.messages');
 })->name('buyer.messages');
+
+Route::get('/buyer/reviews', function () {
+    return view('buyer.reviews');
+})->name('buyer.reviews');
+
+Route::get('/buyer/settings', function () {
+    return view('buyer.settings');
+})->name('buyer.settings');
