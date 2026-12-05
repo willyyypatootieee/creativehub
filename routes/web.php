@@ -70,3 +70,11 @@ Route::get('/users/{id}', function ($id) {
         'user' => $users[$id],
     ]);
 })->name('users.show');
+
+Route::get('/buyer/dashboard', function () {
+    return view('buyer.dashboard');
+})->name('buyer.dashboard');
+
+Route::get('/buyer/messages', function () {
+    return view('buyer.messages');
+})->name('buyer.messages');
