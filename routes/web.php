@@ -5,8 +5,10 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\BuyerDashboardController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\Freelancer\DashboardController as FreelancerDashboardController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\MidtransWebhookController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -24,8 +26,15 @@ Route::middleware('guest')->group(function (): void {
     Route::post('/admin/login', [AdminSessionController::class, 'store'])->middleware('throttle:6,1')->name('admin.login.store');
 });
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->middleware('auth')->name('logout');
+Route::post('/midtrans/notifications', MidtransWebhookController::class)->name('midtrans.notifications');
 Route::middleware(['auth', 'role:buyer'])->prefix('buyer')->name('buyer.')->group(function (): void {
     Route::get('/dashboard', [BuyerDashboardController::class, 'dashboard'])->name('dashboard');
+});
+Route::middleware(['auth', 'role:buyer'])->group(function (): void {
+    Route::post('/checkout/{product}', [CheckoutController::class, 'store'])->name('checkout.store');
+    Route::get('/checkout/{order}/finish', [CheckoutController::class, 'finish'])->name('checkout.finish');
+    Route::get('/checkout/{order}/unfinish', [CheckoutController::class, 'unfinish'])->name('checkout.unfinish');
+    Route::get('/checkout/{order}/error', [CheckoutController::class, 'error'])->name('checkout.error');
 });
 Route::get('/freelancer/dashboard', [FreelancerDashboardController::class, 'index'])->middleware(['auth', 'role:freelancer'])->name('freelancer.dashboard');
 Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->middleware(['auth', 'role:admin'])->name('admin.dashboard');

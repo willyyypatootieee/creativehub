@@ -26,9 +26,18 @@
             <div class="product-bottom">
                 <strong>{{ $product['price'] }}</strong>
 
-                <a href="#" class="detail-button">
-                    Pesan Jasa
-                </a>
+                @auth
+                    @if (auth()->user()->hasRole('buyer'))
+                        <form method="POST" action="{{ route('checkout.store', $id) }}">
+                            @csrf
+                            <button type="submit" class="detail-button">Bayar dengan Midtrans</button>
+                        </form>
+                    @else
+                        <span class="product-checkout-note">Akun pembeli diperlukan untuk memesan.</span>
+                    @endif
+                @else
+                    <a href="{{ route('login') }}" class="detail-button">Masuk untuk memesan</a>
+                @endauth
             </div>
         </div>
     </div>
