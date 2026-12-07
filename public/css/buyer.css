@@ -18,9 +18,17 @@
     padding: 35px 24px;
 }
 
-.buyer-sidebar h2 {
-    font-size: 23px;
+.buyer-brand {
+    display: inline-block;
     margin-bottom: 45px;
+    color: #25232b;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    text-decoration: none;
+}
+
+.buyer-brand span {
     color: #7560a8;
 }
 
@@ -32,10 +40,14 @@
     margin-bottom: 15px;
 }
 
-.buyer-sidebar a {
+.buyer-nav {
+    display: grid;
+    gap: 7px;
+}
+
+.buyer-nav a {
     display: block;
     padding: 13px 15px;
-    margin-bottom: 7px;
     text-decoration: none;
     color: #777;
     border-radius: 9px;
@@ -43,8 +55,8 @@
     transition: .2s;
 }
 
-.buyer-sidebar a:hover,
-.buyer-sidebar a.active {
+.buyer-nav a:hover,
+.buyer-nav a.active {
     background: #eeeaf8;
     color: #7560a8;
 }
@@ -104,6 +116,11 @@
     margin-top: 12px;
 }
 
+.stat-card svg {
+    width: 20px;
+    color: #7560a8;
+}
+
 /* DASHBOARD SECTIONS */
 
 .dashboard-section {
@@ -149,13 +166,19 @@
         border-bottom: 1px solid #eee;
     }
 
-    .buyer-sidebar h2 {
+    .buyer-brand {
         margin-bottom: 20px;
     }
 
-    .buyer-sidebar a {
-        display: inline-block;
-        margin-right: 5px;
+    .buyer-nav {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+
+    .buyer-nav a {
+        flex: 0 0 auto;
     }
 
     .dashboard-stats {
@@ -340,6 +363,7 @@
     border-radius: 20px;
     font-size: 13px;
 }
+<<<<<<< HEAD
 
 .dashboard-sidebar a.active {
     background: #7560a8;
@@ -408,3 +432,5 @@
         flex-direction: column;
     }
 }
+=======
+>>>>>>> b10960dbf821cb0c002a563af4ff1c1c7545ad1e
