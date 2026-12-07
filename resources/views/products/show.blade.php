@@ -13,6 +13,10 @@
                 <p class="subtitle">CREATIVEHUB SERVICE</p>
                 <h1>{{ $product['name'] }}</h1>
 
+                @error('payment')
+                    <p class="payment-status-notice">{{ $message }}</p>
+                @enderror
+
                 <p style="margin-top: 15px;">{{ $product['description'] }}</p>
 
                 <div style="margin-top: 30px;">
