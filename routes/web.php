@@ -46,6 +46,63 @@ Route::get('/products/{id}', function ($id) {
     ]);
 })->name('products.show');
 
+
+// Halaman Checkout
+Route::get('/checkout/{id}', function ($id) {
+    $products = [
+        1 => [
+            'name' => 'Graphic Design',
+            'description' => 'Desain visual untuk kebutuhan brand dan bisnis.',
+            'price' => 'Rp150.000',
+        ],
+        2 => [
+            'name' => 'Video Editing',
+            'description' => 'Editing video kreatif dan profesional.',
+            'price' => 'Rp200.000',
+        ],
+        3 => [
+            'name' => 'Motion Graphics',
+            'description' => 'Animasi visual untuk konten digital.',
+            'price' => 'Rp250.000',
+        ],
+        4 => [
+            'name' => 'Social Media Design',
+            'description' => 'Desain konten untuk media sosial.',
+            'price' => 'Rp100.000',
+        ],
+    ];
+
+    abort_unless(isset($products[$id]), 404);
+
+    return view('checkout.index', [
+        'product' => $products[$id],
+    ]);
+})->name('checkout.show');
+
+
+// Proses pengiriman Checkout
+Route::post('/checkout/{id}', function ($id) {
+    $products = [
+        1 => ['name' => 'Graphic Design'],
+        2 => ['name' => 'Video Editing'],
+        3 => ['name' => 'Motion Graphics'],
+        4 => ['name' => 'Social Media Design'],
+    ];
+
+    abort_unless(isset($products[$id]), 404);
+
+    request()->validate([
+        'nama' => 'required|string|max:255',
+        'email' => 'required|email|max:255',
+        'catatan' => 'nullable|string|max:1000',
+    ]);
+
+    return redirect()
+        ->route('checkout.show', $id)
+        ->with('success', 'Pesanan berhasil dikirim! Silakan tunggu informasi selanjutnya.');
+})->name('checkout.store');
+
+
 Route::get('/users/{id}', function ($id) {
     $users = [
         1 => [
