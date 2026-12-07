@@ -7,6 +7,7 @@ use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class RegisteredUserController extends Controller
@@ -18,7 +19,17 @@ class RegisteredUserController extends Controller
 
     public function store(RegisterRequest $request): RedirectResponse
     {
-        $user = User::create($request->validated());
+        $user = DB::transaction(function () use ($request): User {
+            $user = User::create($request->validated());
+
+            if ($user->hasRole('freelancer')) {
+                $user->sellerProfile()->create();
+            } else {
+                $user->buyerProfile()->create();
+            }
+
+            return $user;
+        });
 
         Auth::login($user);
         $request->session()->regenerate();

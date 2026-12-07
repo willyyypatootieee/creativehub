@@ -11,25 +11,24 @@
         <main class="buyer-main">
             <section class="dashboard-panel" data-dashboard-panel="overview">
                 <div class="dashboard-header">
-                    <p>BUYER DASHBOARD</p>
-                    <h1>Welcome back!</h1>
+                    <p>DASBOR PEMBELI</p>
+                    <h1>Selamat datang kembali!</h1>
                     <span>Kelola aktivitas dan pesanan jasa kamu.</span>
                 </div>
 
                 <div class="dashboard-stats">
-                    <div class="stat-card"><i data-lucide="shopping-bag"></i><span>Total Orders</span><h2>0</h2></div>
-                    <div class="stat-card"><i data-lucide="clock-3"></i><span>Active Orders</span><h2>0</h2></div>
-                    <div class="stat-card"><i data-lucide="circle-check"></i><span>Completed Orders</span><h2>0</h2></div>
+                    <div class="stat-card"><i data-lucide="shopping-bag"></i><span>Total pesanan</span><h2>0</h2></div>
+                    <div class="stat-card"><i data-lucide="clock-3"></i><span>Pesanan aktif</span><h2>0</h2></div>
+                    <div class="stat-card"><i data-lucide="circle-check"></i><span>Pesanan selesai</span><h2>0</h2></div>
                 </div>
-                <section class="dashboard-section chart-card"><div><h2>Order activity</h2><p>Track your marketplace activity over time.</p></div><canvas id="buyer-chart" aria-label="Buyer order activity chart"></canvas></section>
+                <section class="dashboard-section chart-card"><div><h2>Aktivitas pesanan</h2><p>Pantau riwayat pemesanan layanan kreatifmu.</p></div><canvas id="buyer-chart" aria-label="Grafik aktivitas pesanan pembeli"></canvas></section>
             </section>
 
-            <section class="dashboard-panel" data-dashboard-panel="listings" hidden>
-                <div class="dashboard-header"><p>BUYER DASHBOARD</p><h1>My Listings</h1><span>Manage your creative services.</span></div>
+            <section class="dashboard-panel" data-dashboard-panel="orders" hidden>
+                <div class="dashboard-header"><p>DASBOR PEMBELI</p><h1>Pesanan saya</h1><span>Daftar pesanan akan muncul setelah kamu memesan layanan.</span></div>
                 <div class="dashboard-section">
-                    <h2>Your Services</h2>
-                    <div class="listing-item"><div><h3>Graphic Design</h3><p>Creative poster and branding design.</p><strong>Rp150.000</strong></div><span class="listing-status">Active</span></div>
-                    <div class="listing-item"><div><h3>Video Editing</h3><p>Professional video editing service.</p><strong>Rp250.000</strong></div><span class="listing-status">Active</span></div>
+                    <h2>Belum ada pesanan</h2>
+                    <p>Jelajahi layanan kreatif dan mulai kolaborasi pertamamu.</p>
                 </div>
             </section>
 
