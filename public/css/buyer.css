@@ -346,3 +346,65 @@
     color: #fff;
     border-radius: 8px;
 }
+
+
+/* REVIEW PAGE */
+
+.review-item {
+    background: #ffffff;
+    border: 1px solid #eeeaf4;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 20px;
+    transition: 0.2s ease;
+}
+
+.review-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+}
+
+.review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.review-top h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+    color: #292333;
+}
+
+.review-top span {
+    font-size: 13px;
+    color: #888;
+}
+
+.review-rating {
+    color: #f2ae35;
+    font-size: 20px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.review-item p {
+    color: #666;
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.review-item small {
+    color: #999;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .review-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
