@@ -14,10 +14,10 @@
         <p class="sidebar-label">MENU</p>
 
         <a href="{{ route('buyer.dashboard') }}">Overview</a>
-        <a href="{{ route('buyer.dashboard') }}#listings">My Listings</a>
+        <a href="{{ route('buyer.listings') }}">My Listings</a>
         <a href="{{ route('buyer.messages') }}">Messages</a>
         <a href="{{ route('buyer.reviews') }}" class="active">Reviews</a>
-        <a href="{{ route('buyer.dashboard') }}#settings">Settings</a>
+        <a href="{{ route('buyer.settings') }}">Settings</a>
     </aside>
 
     <main class="buyer-main">
@@ -46,7 +46,7 @@
                     kebutuhan. Proses pengerjaan juga cepat.
                 </p>
 
-                <small>Contoh ulasan</small>
+                <small>12 November 2026</small>
             </div>
 
             <div class="review-item">
@@ -64,7 +64,7 @@
                     dengan baik.
                 </p>
 
-                <small>Contoh ulasan</small>
+                <small>5 November 2026</small>
             </div>
 
         </div>
