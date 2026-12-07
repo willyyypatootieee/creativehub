@@ -18,6 +18,6 @@ class ProductController extends Controller
     {
         abort_unless($product = $this->catalog->findProduct($id), 404);
 
-        return view('products.show', compact('product'));
+        return view('products.show', ['id' => $id, 'product' => $product]);
     }
 }

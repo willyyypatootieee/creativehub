@@ -243,6 +243,92 @@
     letter-spacing: -1px;
 }
 
+.creator-order-workflow {
+    margin-top: 16px;
+    padding: 24px;
+    border: 1px solid #e8e4ed;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.creator-order-workflow > header {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.creator-order-workflow h2 {
+    margin: 7px 0;
+    font-size: 21px;
+    letter-spacing: -0.8px;
+}
+
+.creator-order-workflow header p:not(.creator-kicker) {
+    margin: 0;
+    color: #716b78;
+    font-size: 13px;
+}
+
+.creator-workflow-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    color: #5f4a91;
+    background: #f0ecf8;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.creator-workflow-note svg { width: 14px; }
+
+.creator-workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.workflow-card {
+    padding: 18px;
+    border: 1px solid #ede9f1;
+    border-radius: 11px;
+}
+
+.workflow-icon {
+    display: grid;
+    width: 32px;
+    aspect-ratio: 1;
+    margin-bottom: 14px;
+    place-items: center;
+    border-radius: 8px;
+}
+
+.workflow-icon svg { width: 16px; }
+.workflow-card > span { display: block; color: #716b78; font-size: 10px; font-weight: 800; letter-spacing: .8px; }
+.workflow-card > strong { display: block; margin: 5px 0; font-size: 27px; }
+.workflow-card p { margin: 0; color: #716b78; font-size: 12px; line-height: 1.55; }
+.workflow-card.is-waiting .workflow-icon { color: #9d6810; background: #fff1d4; }
+.workflow-card.is-refund .workflow-icon { color: #a54d4d; background: #fdeaea; }
+.workflow-card.is-success .workflow-icon { color: #377961; background: #e7f6ee; }
+
+.creator-order-empty {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 14px;
+    padding-top: 16px;
+    border-top: 1px solid #eeeaf2;
+}
+
+.creator-order-empty > svg { width: 23px; color: #7560a8; }
+.creator-order-empty h3 { margin: 0 0 4px; font-size: 13px; }
+.creator-order-empty p { margin: 0; color: #716b78; font-size: 12px; }
+.creator-order-empty a { margin-left: auto; color: #5f4a91; font-size: 12px; font-weight: 800; text-decoration: none; }
+
 .creator-stats small {
     font-size: 11px;
 }
@@ -452,7 +538,8 @@
     }
 
     .creator-content-grid,
-    .creator-bottom-grid {
+    .creator-bottom-grid,
+    .creator-workflow-grid {
         grid-template-columns: 1fr;
     }
 }
@@ -494,6 +581,16 @@
     .creator-header {
         align-items: start;
         flex-direction: column;
+    }
+
+    .creator-order-workflow > header,
+    .creator-order-empty {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .creator-order-empty a {
+        margin-left: 0;
     }
 
     .creator-stats,

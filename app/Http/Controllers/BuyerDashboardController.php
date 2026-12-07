@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ServiceOrder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -9,7 +10,20 @@ class BuyerDashboardController extends Controller
 {
     public function dashboard(): View
     {
-        return view('buyer.dashboard');
+        $buyer = auth()->user();
+
+        $orders = ServiceOrder::query()
+            ->whereBelongsTo($buyer, 'buyer')
+            ->latest()
+            ->get();
+
+        return view('buyer.dashboard', [
+            'orders' => $orders,
+            'totalOrders' => $orders->count(),
+            'pendingOrders' => $orders->where('payment_status', 'pending')->count(),
+            'failedOrders' => $orders->where('payment_status', 'failed')->count(),
+            'paidOrders' => $orders->where('payment_status', 'paid')->count(),
+        ]);
     }
 
     public function listings(): RedirectResponse

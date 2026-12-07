@@ -363,74 +363,99 @@
     border-radius: 20px;
     font-size: 13px;
 }
-<<<<<<< HEAD
 
-.dashboard-sidebar a.active {
-    background: #7560a8;
-    color: #fff;
-    border-radius: 8px;
-}
-
-
-/* REVIEW PAGE */
-
-.review-item {
-    background: #ffffff;
-    border: 1px solid #eeeaf4;
-    border-radius: 12px;
-    padding: 24px;
-    margin-top: 20px;
-    transition: 0.2s ease;
-}
-
-.review-item:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
-}
-
-.review-top {
+.section-heading {
     display: flex;
+    align-items: start;
     justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 15px;
+    gap: 20px;
+    margin-bottom: 8px;
 }
 
-.review-top h3 {
-    font-size: 17px;
-    margin-bottom: 6px;
-    color: #292333;
-}
-
-.review-top span {
+.section-heading a,
+.empty-state a {
+    color: #685196;
     font-size: 13px;
-    color: #888;
+    font-weight: 700;
+    text-decoration: none;
 }
 
-.review-rating {
-    color: #f2ae35;
-    font-size: 20px;
-    letter-spacing: 2px;
-    white-space: nowrap;
+.payment-order {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid #eeeaf2;
 }
 
-.review-item p {
-    color: #666;
-    line-height: 1.7;
-    font-size: 14px;
-    margin-bottom: 15px;
+.payment-order:last-child {
+    border-bottom: 0;
 }
 
-.review-item small {
-    color: #999;
+.payment-order h3,
+.empty-state h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+}
+
+.payment-order p {
+    margin: 0;
     font-size: 12px;
 }
 
+.payment-order-meta {
+    display: grid;
+    justify-items: end;
+    gap: 8px;
+}
+
+.payment-order-meta strong {
+    font-size: 14px;
+}
+
+.payment-badge {
+    display: inline-flex;
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.payment-badge.is-pending { color: #94610a; background: #fff4d9; }
+.payment-badge.is-failed { color: #a13d3d; background: #fde8e8; }
+.payment-badge.is-paid { color: #23724c; background: #e5f6ec; }
+
+.empty-state {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 24px 0 5px;
+}
+
+.empty-state svg {
+    width: 28px;
+    color: #7560a8;
+}
+
+.empty-state a {
+    margin-left: auto;
+}
+
 @media (max-width: 600px) {
-    .review-top {
+    .section-heading,
+    .payment-order,
+    .empty-state {
         align-items: flex-start;
         flex-direction: column;
     }
+
+    .payment-order-meta {
+        justify-items: start;
+    }
+
+    .empty-state a {
+        margin-left: 0;
+    }
 }
-=======
->>>>>>> b10960dbf821cb0c002a563af4ff1c1c7545ad1e

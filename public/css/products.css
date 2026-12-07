@@ -127,6 +127,62 @@
     background: #7560a8;
 }
 
+.product-bottom form {
+    margin: 0;
+}
+
+.product-bottom .detail-button {
+    border: 0;
+    cursor: pointer;
+}
+
+.product-checkout-note {
+    color: #777;
+    font-size: 12px;
+    text-align: right;
+}
+
+.payment-status-card {
+    max-width: 620px;
+    margin: 50px auto;
+    padding: 38px;
+    border: 1px solid #eee;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.payment-status-card h1 {
+    margin: 12px 0;
+    font-size: clamp(30px, 4vw, 45px);
+    letter-spacing: -1.5px;
+}
+
+.payment-status-card > p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.payment-status-details {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    margin: 28px 0;
+    padding: 20px 0;
+    border-block: 1px solid #eee;
+}
+
+.payment-status-details span {
+    color: #777;
+}
+
+.payment-status-notice {
+    padding: 12px;
+    border-radius: 8px;
+    color: #58457f !important;
+    background: #f0ebfb;
+    font-size: 13px;
+}
+
 @media (max-width: 900px) {
     .products-grid {
         grid-template-columns: repeat(2, 1fr);

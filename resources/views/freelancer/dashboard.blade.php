@@ -53,16 +53,54 @@
                 </article>
                 <article>
                     <div class="creator-stat-icon icon-orange"><i data-lucide="clipboard-list"></i></div>
-                    <span>Pesanan berjalan</span>
+                    <span>Menunggu konfirmasi</span>
                     <strong>0</strong>
-                    <small>Belum ada pesanan baru</small>
+                    <small>Pesanan lunas yang perlu ditinjau</small>
                 </article>
                 <article>
                     <div class="creator-stat-icon icon-green"><i data-lucide="wallet"></i></div>
-                    <span>Saldo tersedia</span>
+                    <span>Pesanan sukses</span>
                     <strong>Rp0</strong>
-                    <small>Mulai hasilkan dari karya</small>
+                    <small>Siap diproses untuk pencairan</small>
                 </article>
+            </section>
+
+            <section class="creator-order-workflow" id="pesanan" aria-labelledby="order-workflow-title">
+                <header>
+                    <div>
+                        <p class="creator-kicker">ALUR PESANAN</p>
+                        <h2 id="order-workflow-title">Kelola pesanan dengan jelas</h2>
+                        <p>Pesanan akan masuk setelah pembayaran pembeli berhasil dikonfirmasi.</p>
+                    </div>
+                    <span class="creator-workflow-note"><i data-lucide="shield-check"></i> Pembayaran diverifikasi Midtrans</span>
+                </header>
+
+                <div class="creator-workflow-grid">
+                    <article class="workflow-card is-waiting">
+                        <div class="workflow-icon"><i data-lucide="badge-check"></i></div>
+                        <span>MENUNGGU KONFIRMASI</span>
+                        <strong>0</strong>
+                        <p>Terima atau diskusikan detail pesanan baru sebelum mulai bekerja.</p>
+                    </article>
+                    <article class="workflow-card is-refund">
+                        <div class="workflow-icon"><i data-lucide="rotate-ccw"></i></div>
+                        <span>REFUND</span>
+                        <strong>0</strong>
+                        <p>Permintaan refund akan muncul di sini untuk ditinjau bersama admin.</p>
+                    </article>
+                    <article class="workflow-card is-success">
+                        <div class="workflow-icon"><i data-lucide="circle-check-big"></i></div>
+                        <span>SUKSES</span>
+                        <strong>0</strong>
+                        <p>Pesanan selesai dan pembayaran yang memenuhi syarat untuk pencairan.</p>
+                    </article>
+                </div>
+
+                <div class="creator-order-empty">
+                    <i data-lucide="inbox"></i>
+                    <div><h3>Belum ada pesanan untuk ditindaklanjuti</h3><p>Bagikan layananmu agar klien dapat menemukan dan memesan karyamu.</p></div>
+                    <a href="#layanan">Buat layanan</a>
+                </div>
             </section>
 
             <section class="creator-content-grid">

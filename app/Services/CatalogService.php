@@ -4,6 +4,12 @@ namespace App\Services;
 
 class CatalogService
 {
+    /** @return array{name: string, description: string, price: string, category: string, seller: string, rating: string, reviews: int, image: string, amount: int}|null */
+    public function findProduct(int $id): ?array
+    {
+        return $this->products()[$id] ?? null;
+    }
+
     /** @return array<int, array{name: string, role: string, location: string, rating: string, skills: string}> */
     public function people(): array
     {
@@ -19,21 +25,15 @@ class CatalogService
     public function products(): array
     {
         return [
-            1 => ['name' => 'Modern Brand Identity Design', 'description' => 'Logo dan brand kit profesional untuk bisnis yang ingin tampil lebih percaya diri.', 'price' => 'Rp150.000', 'category' => 'Graphics & Design', 'seller' => 'Studio Aksara', 'rating' => '5.0', 'reviews' => 84, 'image' => 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=80'],
-            2 => ['name' => 'Cinematic Video Editing', 'description' => 'Editing Reels, TikTok, dan video promosi dengan pacing yang engaging.', 'price' => 'Rp200.000', 'category' => 'Video & Animation', 'seller' => 'Karya Motion', 'rating' => '4.9', 'reviews' => 126, 'image' => 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=900&q=80'],
-            3 => ['name' => 'Custom Motion Graphics', 'description' => 'Animasi explainer dan motion graphics untuk konten digital yang lebih hidup.', 'price' => 'Rp250.000', 'category' => 'Video & Animation', 'seller' => 'Motion Creator', 'rating' => '4.9', 'reviews' => 63, 'image' => 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80'],
-            4 => ['name' => 'Social Media Content Pack', 'description' => 'Paket desain carousel dan post yang konsisten dengan identitas brand.', 'price' => 'Rp100.000', 'category' => 'Social Media', 'seller' => 'Nara Creative', 'rating' => '4.8', 'reviews' => 41, 'image' => 'https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=900&q=80'],
-            5 => ['name' => 'SEO Website Copywriting', 'description' => 'Copywriting landing page yang jelas, persuasive, dan search-friendly.', 'price' => 'Rp175.000', 'category' => 'Writing & Translation', 'seller' => 'Ruang Kata', 'rating' => '5.0', 'reviews' => 57, 'image' => 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80'],
-            6 => ['name' => 'WordPress Business Website', 'description' => 'Website bisnis responsif, cepat, dan siap digunakan untuk mendapatkan klien.', 'price' => 'Rp850.000', 'category' => 'Programming & Tech', 'seller' => 'Build With Arif', 'rating' => '4.9', 'reviews' => 92, 'image' => 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=80'],
-            7 => ['name' => 'Product Photography Retouching', 'description' => 'Retouch foto produk yang bersih untuk katalog, marketplace, dan iklan.', 'price' => 'Rp125.000', 'category' => 'Photography', 'seller' => 'Lensa Lokal', 'rating' => '4.8', 'reviews' => 38, 'image' => 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=900&q=80'],
-            8 => ['name' => 'Instagram Growth Strategy', 'description' => 'Audit akun dan content strategy 30 hari untuk membangun audience yang tepat.', 'price' => 'Rp300.000', 'category' => 'Digital Marketing', 'seller' => 'Growth Studio', 'rating' => '4.9', 'reviews' => 71, 'image' => 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80'],
+            1 => ['name' => 'Modern Brand Identity Design', 'description' => 'Logo dan brand kit profesional untuk bisnis yang ingin tampil lebih percaya diri.', 'price' => 'Rp150.000', 'amount' => 150000, 'category' => 'Graphics & Design', 'seller' => 'Studio Aksara', 'rating' => '5.0', 'reviews' => 84, 'image' => 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=80'],
+            2 => ['name' => 'Cinematic Video Editing', 'description' => 'Editing Reels, TikTok, dan video promosi dengan pacing yang engaging.', 'price' => 'Rp200.000', 'amount' => 200000, 'category' => 'Video & Animation', 'seller' => 'Karya Motion', 'rating' => '4.9', 'reviews' => 126, 'image' => 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=900&q=80'],
+            3 => ['name' => 'Custom Motion Graphics', 'description' => 'Animasi explainer dan motion graphics untuk konten digital yang lebih hidup.', 'price' => 'Rp250.000', 'amount' => 250000, 'category' => 'Video & Animation', 'seller' => 'Motion Creator', 'rating' => '4.9', 'reviews' => 63, 'image' => 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80'],
+            4 => ['name' => 'Social Media Content Pack', 'description' => 'Paket desain carousel dan post yang konsisten dengan identitas brand.', 'price' => 'Rp100.000', 'amount' => 100000, 'category' => 'Social Media', 'seller' => 'Nara Creative', 'rating' => '4.8', 'reviews' => 41, 'image' => 'https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=900&q=80'],
+            5 => ['name' => 'SEO Website Copywriting', 'description' => 'Copywriting landing page yang jelas, persuasive, dan search-friendly.', 'price' => 'Rp175.000', 'amount' => 175000, 'category' => 'Writing & Translation', 'seller' => 'Ruang Kata', 'rating' => '5.0', 'reviews' => 57, 'image' => 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80'],
+            6 => ['name' => 'WordPress Business Website', 'description' => 'Website bisnis responsif, cepat, dan siap digunakan untuk mendapatkan klien.', 'price' => 'Rp850.000', 'amount' => 850000, 'category' => 'Programming & Tech', 'seller' => 'Build With Arif', 'rating' => '4.9', 'reviews' => 92, 'image' => 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=80'],
+            7 => ['name' => 'Product Photography Retouching', 'description' => 'Retouch foto produk yang bersih untuk katalog, marketplace, dan iklan.', 'price' => 'Rp125.000', 'amount' => 125000, 'category' => 'Photography', 'seller' => 'Lensa Lokal', 'rating' => '4.8', 'reviews' => 38, 'image' => 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=900&q=80'],
+            8 => ['name' => 'Instagram Growth Strategy', 'description' => 'Audit akun dan content strategy 30 hari untuk membangun audience yang tepat.', 'price' => 'Rp300.000', 'amount' => 300000, 'category' => 'Digital Marketing', 'seller' => 'Growth Studio', 'rating' => '4.9', 'reviews' => 71, 'image' => 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80'],
         ];
-    }
-
-    /** @return array{name: string, description: string, price: string, category: string, seller: string, rating: string, reviews: int, image: string}|null */
-    public function findProduct(int $id): ?array
-    {
-        return $this->products()[$id] ?? null;
     }
 
     /** @return array{name: string, role: string, description: string, location: string, skills: array<int, string>}|null */
