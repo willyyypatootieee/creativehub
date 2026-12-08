@@ -12,6 +12,64 @@ use App\Http\Controllers\MidtransWebhookController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\DB;
+
+
+
+// ==============================
+// CHECKOUT
+// ==============================
+
+Route::get('/checkout/{id}', function (int $id, CatalogService $catalog) {
+
+    $product = $catalog->findProduct($id);
+
+    abort_unless($product, 404);
+
+    return view('checkout.index', [
+        'product' => $product,
+        'id' => $id,
+    ]);
+
+})->name('checkout.show');
+
+
+
+Route::post('/checkout/{id}', function (
+    CatalogService $catalog,
+    int $id
+) {
+    $product = $catalog->findProduct($id);
+
+    abort_unless($product, 404);
+
+    $validated = request()->validate([
+        'nama' => 'required|string|max:255',
+        'email' => 'required|email|max:255',
+        'catatan' => 'nullable|string|max:1000',
+    ]);
+
+    DB::table('orders')->insert([
+        'product_id' => $id,
+        'product_name' => $product['name'],
+        'seller_name' => $product['seller'],
+        'buyer_name' => $validated['nama'],
+        'buyer_email' => $validated['email'],
+        'price' => $product['price'],
+        'catatan' => $validated['catatan'] ?? null,
+        'status' => 'Menunggu',
+        'created_at' => now(),
+        'updated_at' => now(),
+    ]);
+
+    return redirect()
+        ->route('checkout.show', $id)
+        ->with('success', 'Pesanan berhasil disimpan!');
+
+})->name('checkout.store');
+
+
+
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/landing', fn () => view('landing.index'))->name('landing');

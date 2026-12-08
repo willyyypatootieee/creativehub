@@ -24,6 +24,7 @@ class CatalogService
     /** @return array<int, array{name: string, description: string, price: string, category: string, seller: string, rating: string, reviews: int, image: string}> */
     public function products(): array
     {
+<<<<<<< HEAD
         return [
             1 => ['name' => 'Modern Brand Identity Design', 'description' => 'Logo dan brand kit profesional untuk bisnis yang ingin tampil lebih percaya diri.', 'price' => 'Rp150.000', 'amount' => 150000, 'category' => 'Graphics & Design', 'seller' => 'Studio Aksara', 'rating' => '5.0', 'reviews' => 84, 'image' => 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=80'],
             2 => ['name' => 'Cinematic Video Editing', 'description' => 'Editing Reels, TikTok, dan video promosi dengan pacing yang engaging.', 'price' => 'Rp200.000', 'amount' => 200000, 'category' => 'Video & Animation', 'seller' => 'Karya Motion', 'rating' => '4.9', 'reviews' => 126, 'image' => 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=900&q=80'],
@@ -35,13 +36,66 @@ class CatalogService
             8 => ['name' => 'Instagram Growth Strategy', 'description' => 'Audit akun dan content strategy 30 hari untuk membangun audience yang tepat.', 'price' => 'Rp300.000', 'amount' => 300000, 'category' => 'Digital Marketing', 'seller' => 'Growth Studio', 'rating' => '4.9', 'reviews' => 71, 'image' => 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80'],
         ];
     }
+=======
+        return 
+                    1 => [
+            'name' => 'Modern Brand Identity Design',
+            'description' => 'Logo dan brand kit profesional untuk bisnis.',
+            'price' => 'Rp150.000',
+            'category' => 'Graphics & Design',
+            'seller' => 'Studio Aksara',
+            'seller_id' => 1,
+            'rating' => '5.0',
+            'reviews' => 84,
+            'image' => 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=80'
+        ],
+    
+>>>>>>> 39c4337 (feat: finalize responsive and error states)
 
     /** @return array{name: string, role: string, description: string, location: string, skills: array<int, string>}|null */
-    public function findUser(int $id): ?array
-    {
-        return [
-            1 => ['name' => 'Creative Studio', 'role' => 'Graphic Designer', 'description' => 'Menyediakan layanan desain kreatif untuk kebutuhan personal maupun bisnis.', 'location' => 'Surabaya, Indonesia', 'skills' => ['Graphic Design', 'Branding', 'Illustration']],
-            2 => ['name' => 'Motion Creator', 'role' => 'Motion Graphic Designer', 'description' => 'Membuat animasi dan motion graphic untuk kebutuhan konten digital.', 'location' => 'Malang, Indonesia', 'skills' => ['Motion Graphics', 'Video Editing', 'Animation']],
-        ][$id] ?? null;
-    }
+    
+public function findUser(int $id): ?array
+{
+    $users = [
+        1 => [
+            'name' => 'Studio Aksara',
+            'role' => 'Desainer Merek',
+            'description' => 'Menyediakan layanan desain identitas visual, logo, dan branding profesional untuk kebutuhan bisnis.',
+            'location' => 'Jakarta, Indonesia',
+            'rating' => '5.0',
+            'reviews' => 84,
+            'skills' => ['Branding', 'Logo Design', 'Packaging Design'],
+        ],
+        2 => [
+            'name' => 'Karya Motion',
+            'role' => 'Editor Video',
+            'description' => 'Menyediakan layanan editing video kreatif untuk Reels, TikTok, iklan, dan kebutuhan konten digital.',
+            'location' => 'Bandung, Indonesia',
+            'rating' => '4.9',
+            'reviews' => 126,
+            'skills' => ['Video Editing', 'Motion Graphics', 'Content Creation'],
+        ],
+        3 => [
+            'name' => 'Ruang Kata',
+            'role' => 'Copywriter',
+            'description' => 'Membantu bisnis membuat tulisan promosi, konten website, dan strategi komunikasi yang menarik.',
+            'location' => 'Yogyakarta, Indonesia',
+            'rating' => '5.0',
+            'reviews' => 57,
+            'skills' => ['SEO Writing', 'Copywriting', 'Content Writing'],
+        ],
+        4 => [
+            'name' => 'Build With Arif',
+            'role' => 'Pengembang Web',
+            'description' => 'Menyediakan jasa pembuatan website bisnis yang responsif dan mudah digunakan.',
+            'location' => 'Surabaya, Indonesia',
+            'rating' => '4.9',
+            'reviews' => 92,
+            'skills' => ['Laravel', 'WordPress', 'Web Development'],
+        ],
+    ];
+
+    return $users[$id] ?? null;
+}
+
 }

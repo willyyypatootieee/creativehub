@@ -6,35 +6,55 @@
 @endsection
 
 @section('content')
-<section class="products-page">
-    <a href="{{ route('products.index') }}" class="detail-button">
-        Kembali ke Produk
+<section class="user-detail-page">
+
+    <a href="{{ route('users.index') }}" class="detail-back">
+        &larr; Kembali ke Daftar Freelancer
     </a>
 
-    <div class="product-card" style="max-width: 750px; margin: 35px auto;">
-        <div class="product-info">
-            <p class="subtitle">CREATIVEHUB MEMBER</p>
+    <div class="user-detail-card">
 
-            <h1>{{ $user['name'] }}</h1>
+        <div class="user-detail-header">
+            <div class="user-avatar">
+                {{ strtoupper(substr($user['name'], 0, 1)) }}
+            </div>
 
-            <h3>{{ $user['role'] }}</h3>
+            <div>
+                <span class="user-label">CREATIVEHUB MEMBER</span>
+                <h1>{{ $user['name'] }}</h1>
+                <p>{{ $user['role'] }}</p>
+            </div>
+        </div>
 
+        <div class="user-rating">
+            <span>★ {{ $user['rating'] }}</span>
+            <span>{{ $user['reviews'] }} ulasan</span>
+        </div>
+
+        <div class="user-detail-section">
+            <h3>Tentang Freelancer</h3>
             <p>{{ $user['description'] }}</p>
+        </div>
 
-            <p style="margin-top: 15px;">
-                Lokasi: {{ $user['location'] }}
-            </p>
+        <div class="user-detail-section">
+            <h3>Lokasi</h3>
+            <p>{{ $user['location'] }}</p>
+        </div>
 
-            <h3 style="margin-top: 25px;">Keahlian</h3>
+        <div class="user-detail-section">
+            <h3>Keahlian</h3>
 
-            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;">
+            <div class="user-skills">
                 @foreach ($user['skills'] as $skill)
-                    <span style="background: #eeeaf8; padding: 8px 14px; border-radius: 20px;">
-                        {{ $skill }}
-                    </span>
+                    <span>{{ $skill }}</span>
                 @endforeach
             </div>
         </div>
+
+        <a href="{{ route('products.index') }}" class="user-contact-button">
+            Lihat Layanan
+        </a>
+
     </div>
 </section>
 @endsection

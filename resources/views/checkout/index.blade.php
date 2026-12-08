@@ -6,96 +6,105 @@
 @endsection
 
 @section('content')
-<section class="products-page">
+<section class="checkout-page">
 
-    <a href="{{ url('/products') }}" class="detail-button">
-        ← Kembali ke Produk
+    <a href="{{ route('products.show', $id) }}" class="detail-back">
+        &larr; Kembali ke Produk
     </a>
 
-    <div class="product-card" style="max-width: 850px; margin: 35px auto;">
-        <div class="product-info">
+    <div class="checkout-container">
 
-            <p class="subtitle">CREATIVEHUB ORDER</p>
-            <h1>Checkout Pesanan</h1>
+        <div class="checkout-form">
+            <span class="users-subtitle">CREATIVEHUB CHECKOUT</span>
 
-            <p style="margin-top: 10px;">
-                Periksa layanan yang akan kamu pesan.
-            </p>
+            <h1>Pesan Layanan</h1>
+            <p>Lengkapi informasi berikut untuk melanjutkan pemesanan.</p>
 
-            <div style="margin-top: 25px; padding: 20px; background: #f7f5fa; border-radius: 12px;">
-                <h3>Ringkasan Pesanan</h3>
-
-                <p style="margin-top: 15px;">
-                    Nama layanan: <strong>{{ $product['name'] }}</strong>
-                </p>
-
-                <p style="margin-top: 10px;">
-                    Harga:
-                    <strong style="color: #7560a8;">
-                        {{ $product['price'] }}
-                    </strong>
-                </p>
-            </div>
-
-            <form action="{{ route('checkout.store', request()->route('id')) }}"
-                  method="POST"
-                  style="margin-top: 25px;">
-
-                @csrf
-
-                <h3>Informasi Pemesan</h3>
-
-                <div style="margin-top: 15px;">
-                    <label>Nama Lengkap</label>
-                    <input type="text" name="nama"
-                           value="{{ old('nama') }}"
-                           placeholder="Masukkan nama lengkap"
-                           required
-                           style="width: 100%; padding: 12px; margin-top: 8px;">
-                    @error('nama')
-                        <p style="color: red;">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <div style="margin-top: 15px;">
-                    <label>Email</label>
-                    <input type="email" name="email"
-                           value="{{ old('email') }}"
-                           placeholder="Masukkan email"
-                           required
-                           style="width: 100%; padding: 12px; margin-top: 8px;">
-                    @error('email')
-                        <p style="color: red;">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <div style="margin-top: 15px;">
-                    <label>Detail Kebutuhan</label>
-                    <textarea name="catatan"
-                              placeholder="Jelaskan kebutuhan layanan kamu..."
-                              rows="4"
-                              style="width: 100%; padding: 12px; margin-top: 8px;">{{ old('catatan') }}</textarea>
-                    @error('catatan')
-                        <p style="color: red;">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <button type="submit" class="detail-button"
-                        style="margin-top: 25px; border: none; cursor: pointer;">
-                    Konfirmasi Pesanan
-                </button>
-
-            </form>
-
-            @if(session('success'))
-                <p style="color: green; margin-top: 20px;">
+            @if (session('success'))
+                <div class="checkout-success">
                     {{ session('success') }}
-                </p>
+                </div>
             @endif
 
-        </div>
-    </div>
+            @if ($errors->any())
+                <div class="checkout-error">
+                    @foreach ($errors->all() as $error)
+                        <p>{{ $error }}</p>
+                    @endforeach
+                </div>
+            @endif
 
+            <form action="{{ route('checkout.store', $id) }}" method="POST">
+                @csrf
+
+                <div class="checkout-field">
+                    <label for="nama">Nama Lengkap</label>
+                    <input
+                        type="text"
+                        id="nama"
+                        name="nama"
+                        value="{{ old('nama') }}"
+                        placeholder="Masukkan nama lengkap"
+                        required
+                    >
+                </div>
+
+                <div class="checkout-field">
+                    <label for="email">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ old('email') }}"
+                        placeholder="Masukkan email aktif"
+                        required
+                    >
+                </div>
+
+                <div class="checkout-field">
+                    <label for="catatan">Catatan Pesanan</label>
+                    <textarea
+                        id="catatan"
+                        name="catatan"
+                        rows="4"
+                        placeholder="Jelaskan kebutuhan layananmu..."
+                    >{{ old('catatan') }}</textarea>
+                </div>
+
+                <button type="submit" class="checkout-submit">
+                    Konfirmasi Pesanan
+                </button>
+            </form>
+        </div>
+
+        <div class="checkout-summary">
+            <h2>Ringkasan Pesanan</h2>
+
+            <div class="checkout-product">
+                <img src="{{ $product['image'] }}" alt="{{ $product['name'] }}">
+
+                <div>
+                    <h3>{{ $product['name'] }}</h3>
+                    <p>{{ $product['category'] }}</p>
+                </div>
+            </div>
+
+            <div class="checkout-summary-detail">
+                <span>Penyedia Layanan</span>
+                <strong>{{ $product['seller'] }}</strong>
+            </div>
+
+            <div class="checkout-summary-detail">
+                <span>Rating</span>
+                <strong>★ {{ $product['rating'] }}</strong>
+            </div>
+
+            <div class="checkout-total">
+                <span>Total Harga</span>
+                <strong>{{ $product['price'] }}</strong>
+            </div>
+        </div>
+
+    </div>
 </section>
 @endsection
-
