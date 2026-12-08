@@ -4,24 +4,48 @@ namespace App\Services;
 
 class CatalogService
 {
-    /** @return array{name: string, description: string, price: string, category: string, seller: string, rating: string, reviews: int, image: string, amount: int}|null */
     public function findProduct(int $id): ?array
     {
         return $this->products()[$id] ?? null;
     }
 
-    /** @return array<int, array{name: string, role: string, location: string, rating: string, skills: string}> */
-    public function people(): array
-    {
-        return [
-            ['name' => 'Studio Aksara', 'role' => 'Desainer Merek', 'location' => 'Jakarta', 'rating' => '5.0', 'skills' => 'Branding · Logo · Kemasan'],
-            ['name' => 'Karya Motion', 'role' => 'Editor Video', 'location' => 'Bandung', 'rating' => '4.9', 'skills' => 'Reels · Iklan · Motion'],
-            ['name' => 'Ruang Kata', 'role' => 'Copywriter', 'location' => 'Yogyakarta', 'rating' => '5.0', 'skills' => 'SEO · Landing page · Email'],
-            ['name' => 'Build With Arif', 'role' => 'Pengembang Web', 'location' => 'Surabaya', 'rating' => '4.9', 'skills' => 'WordPress · Laravel · UI'],
-        ];
+    public function filterProducts(
+        ?string $search = null,
+        ?string $category = null,
+        ?string $sort = null
+    ): array {
+        $products = $this->products();
+
+        $products = array_filter($products, function ($product) use ($search, $category) {
+            $matchSearch = !$search ||
+                str_contains(strtolower($product['name']), strtolower($search)) ||
+                str_contains(strtolower($product['description']), strtolower($search)) ||
+                str_contains(strtolower($product['seller']), strtolower($search));
+
+            $matchCategory = !$category ||
+                $product['category'] === $category;
+
+            return $matchSearch && $matchCategory;
+        });
+
+        if ($sort === 'low') {
+            uasort($products, fn($a, $b) => $a['amount'] <=> $b['amount']);
+        } elseif ($sort === 'high') {
+            uasort($products, fn($a, $b) => $b['amount'] <=> $a['amount']);
+        } elseif ($sort === 'rating') {
+            uasort($products, fn($a, $b) => (float) $b['rating'] <=> (float) $a['rating']);
+        }
+
+        return $products;
     }
 
-    /** @return array<int, array{name: string, description: string, price: string, category: string, seller: string, rating: string, reviews: int, image: string}> */
+    public function categories(): array
+    {
+        return array_values(array_unique(
+            array_column($this->products(), 'category')
+        ));
+    }
+
     public function products(): array
     {
         return [
@@ -36,7 +60,16 @@ class CatalogService
         ];
     }
 
-    /** @return array{name: string, role: string, description: string, location: string, skills: array<int, string>}|null */
+    public function people(): array
+    {
+        return [
+            ['name' => 'Studio Aksara', 'role' => 'Desainer Merek', 'location' => 'Jakarta', 'rating' => '5.0', 'skills' => 'Branding · Logo · Kemasan'],
+            ['name' => 'Karya Motion', 'role' => 'Editor Video', 'location' => 'Bandung', 'rating' => '4.9', 'skills' => 'Reels · Iklan · Motion'],
+            ['name' => 'Ruang Kata', 'role' => 'Copywriter', 'location' => 'Yogyakarta', 'rating' => '5.0', 'skills' => 'SEO · Landing page · Email'],
+            ['name' => 'Build With Arif', 'role' => 'Pengembang Web', 'location' => 'Surabaya', 'rating' => '4.9', 'skills' => 'WordPress · Laravel · UI'],
+        ];
+    }
+
     public function findUser(int $id): ?array
     {
         return [
