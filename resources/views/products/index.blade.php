@@ -39,6 +39,14 @@
                 </div>
             </div>
         @endforeach
+        @empty
+    <div class="empty-state">
+        <div class="empty-state-icon">📦</div>
+        <h3>Produk Belum Tersedia</h3>
+        <p>Belum ada layanan yang bisa ditampilkan saat ini.</p>
+        <a href="{{ route('users.index') }}">Lihat Freelancer</a>
+    </div>
+@endforelse
     </div>
 </section>
 @endsection
