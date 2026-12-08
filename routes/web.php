@@ -34,10 +34,10 @@ Route::post('/midtrans/notifications', MidtransWebhookController::class)->name('
 
 Route::middleware(['auth', 'role:buyer'])->prefix('buyer')->name('buyer.')->group(function (): void {
     Route::get('/dashboard', [BuyerDashboardController::class, 'dashboard'])->name('dashboard');
-    Route::view('/messages', 'buyer.messages')->name('messages');
-    Route::view('/reviews', 'buyer.reviews')->name('reviews');
-    Route::view('/settings', 'buyer.settings')->name('settings');
-    Route::view('/listings', 'buyer.listings')->name('listings');
+    Route::get('/messages', [BuyerDashboardController::class, 'messages'])->name('messages');
+    Route::get('/reviews', [BuyerDashboardController::class, 'reviews'])->name('reviews');
+    Route::get('/settings', [BuyerDashboardController::class, 'settings'])->name('settings');
+    Route::get('/listings', [BuyerDashboardController::class, 'listings'])->name('listings');
 });
 
 Route::middleware(['auth', 'role:buyer'])->group(function (): void {
@@ -47,9 +47,13 @@ Route::middleware(['auth', 'role:buyer'])->group(function (): void {
     Route::get('/checkout/{order}/error', [CheckoutController::class, 'error'])->name('checkout.error');
 });
 
-Route::get('/freelancer/dashboard', [FreelancerDashboardController::class, 'index'])
-    ->middleware(['auth', 'role:freelancer'])
-    ->name('freelancer.dashboard');
+Route::middleware(['auth', 'role:freelancer'])->prefix('freelancer')->name('freelancer.')->group(function (): void {
+    Route::get('/dashboard', [FreelancerDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/messages', [FreelancerDashboardController::class, 'messages'])->name('messages');
+    Route::get('/listings', [FreelancerDashboardController::class, 'listings'])->name('listings');
+    Route::get('/reviews', [FreelancerDashboardController::class, 'reviews'])->name('reviews');
+    Route::get('/settings', [FreelancerDashboardController::class, 'settings'])->name('settings');
+});
 
 Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])
     ->middleware(['auth', 'role:admin'])
