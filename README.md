@@ -1,58 +1,112 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CreativeHub
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+CreativeHub adalah marketplace jasa kreatif yang mempertemukan pembeli dengan freelancer. Pembeli dapat mencari layanan, membayar melalui Midtrans Snap, dan memantau pesanan sampai selesai. Freelancer dapat menerbitkan layanan, berdiskusi dengan pembeli, dan mengirim hasil pekerjaan dari ruang pesanan.
 
-## About Laravel
+## Fitur utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| Peran | Fitur |
+| --- | --- |
+| Pembeli | Menjelajahi katalog dan profil freelancer, menyimpan layanan, membayar pesanan, berkirim pesan, meminta revisi, dan menulis ulasan terverifikasi. |
+| Freelancer | Membuat dan mengelola layanan, berkirim pesan dengan pembeli, serta mengirim hasil pekerjaan dan revisi. |
+| Admin | Memantau transaksi dan sengketa, serta mencatat pengembalian dana dan pencairan yang sudah dikonfirmasi di luar aplikasi. |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Pesan dikirim melalui HTTP dan diterima secara langsung melalui Server-Sent Events (SSE). Percakapan hanya dapat diakses oleh pembeli dan freelancer yang terlibat dalam pesanan.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Alur pesanan
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```mermaid
+flowchart TD
+    A[Temukan layanan di katalog] --> B[Checkout dengan Midtrans Snap]
+    B --> C{Pembayaran dikonfirmasi?}
+    C -->|Belum| D[Pesanan menunggu pembayaran]
+    D --> C
+    C -->|Ya| E[Freelancer mengerjakan pesanan]
+    E --> F[Freelancer mengirim hasil]
+    F --> G{Tanggapan pembeli}
+    G -->|Minta revisi| E
+    G -->|Terima hasil| H[Pesanan selesai]
+    H --> I[Pembeli dapat memberikan ulasan]
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Status pembayaran dan status pengerjaan dicatat secara terpisah. Pembeli dan freelancer dapat berdiskusi melalui menu **Pesan** selama mengerjakan pesanan.
 
-## Contributing
+## Menjalankan secara lokal
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+**Prasyarat:** PHP 8.5, Composer 2, Node.js 20.19.x atau 22.12 ke atas, npm, serta SQLite atau MySQL/MariaDB. Aktifkan `pdo_sqlite` untuk SQLite dan pengujian, atau `pdo_mysql` untuk MySQL/MariaDB.
 
-## Code of Conduct
+### 1. Pasang dependensi
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Jalankan dari direktori proyek. Untuk instalasi baru, buat `.env` dan kunci aplikasi:
 
-## Security Vulnerabilities
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+npm ci
+npm run build
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Jika proyek sudah memiliki `.env`, gunakan konfigurasi yang ada dan lewati pembuatan kunci aplikasi.
 
-## License
+### 2. Pilih basis data
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**SQLite** adalah pilihan bawaan di `.env.example`. Buat berkas basis datanya jika belum ada:
+
+```bash
+touch database/database.sqlite
+```
+
+**MySQL/MariaDB (termasuk Env Kit):** jalankan layanan basis data, buat basis data `creativehub`, lalu sesuaikan `.env` dengan koneksi lokal Anda:
+
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=creativehub
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Gunakan nama pengguna dan kata sandi dari instalasi Anda. Jika muncul `could not find driver`, jalankan `php --ini` dan `php -m` di terminal yang sama dengan Artisan. Pastikan konfigurasi PHP tersebut memuat driver PDO yang sesuai, lalu mulai ulang server.
+
+### 3. Isi data demo dan jalankan aplikasi
+
+```bash
+php artisan config:clear
+php artisan migrate --seed
+php artisan serve
+```
+
+Buka [http://localhost:8000](http://localhost:8000). Untuk pengembangan frontend, jalankan `npm run dev` di terminal terpisah.
+
+## Akun demo
+
+Seeder menyediakan akun berikut pada lingkungan `local` dan `testing`. Kata sandi semua akun demo adalah `password`.
+
+| Peran | Email | Halaman masuk |
+| --- | --- | --- |
+| Pembeli | `buyer@kreatifhub.test` | `/login` |
+| Freelancer | `freelancer@kreatifhub.test` | `/login` |
+| Admin | `admin@kreatifhub.test` | `/admin/login` |
+
+Gunakan dua sesi browser terpisah untuk mencoba percakapan pembeli dan freelancer pada pesanan `KH-DEMO-AKTIF`. Pesanan demo ini sudah berstatus dibayar sehingga dapat digunakan tanpa kredensial Midtrans.
+
+## Pembayaran Midtrans Sandbox
+
+Untuk mencoba checkout dengan Midtrans, isi kunci Sandbox di `.env`:
+
+```dotenv
+MIDTRANS_IS_PRODUCTION=false
+MIDTRANS_SERVER_KEY=
+MIDTRANS_CLIENT_KEY=
+```
+
+Atur alamat notifikasi pembayaran di dashboard Midtrans agar mengarah ke `/midtrans/notifications` pada domain yang bisa dijangkau Midtrans. Untuk pengujian dari mesin lokal, gunakan alamat HTTPS publik yang meneruskan permintaan ke aplikasi.
+
+## Pengujian
+
+```bash
+php artisan test
+```
+
+Pengujian menggunakan SQLite dalam memori. Pengujian checkout menggunakan respons Midtrans tiruan sehingga tidak membutuhkan akun Sandbox.
