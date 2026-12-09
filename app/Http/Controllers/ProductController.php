@@ -16,12 +16,15 @@ class ProductController extends Controller
         $search = $request->string('search')->trim()->limit(100, '')->toString();
         $sort = $request->string('sort', 'popular')->toString();
         $budget = $request->integer('budget');
+        $legacyCategories = Listing::published()->whereNotNull('legacy_service_id')
+            ->distinct()->orderBy('category')->pluck('category')->all();
+        $categories = array_values(array_unique([...Listing::CATEGORIES, ...$legacyCategories]));
 
         $query = Listing::published()
             ->with('freelancer')
             ->withAvg('reviews', 'rating')
             ->withCount(['reviews', 'orders as completed_orders_count' => fn (Builder $orders) => $orders->paid()->where('work_status', 'completed')])
-            ->when(in_array($category, Listing::CATEGORIES, true), fn (Builder $listings) => $listings->where('category', $category))
+            ->when(in_array($category, $categories, true), fn (Builder $listings) => $listings->where('category', $category))
             ->when($specialty !== '', fn (Builder $listings) => $listings->where('specialty', $specialty))
             ->when($budget > 0, fn (Builder $listings) => $listings->where('price', '<=', $budget))
             ->when($search !== '', function (Builder $listings) use ($search): void {
@@ -46,7 +49,7 @@ class ProductController extends Controller
 
         return view('products.index', [
             'listings' => $query->orderByDesc('id')->paginate(12)->withQueryString(),
-            'categories' => Listing::CATEGORIES,
+            'categories' => $categories,
             'specialties' => Listing::IMAGE_SPECIALTIES,
             'category' => $category,
             'specialty' => $specialty,

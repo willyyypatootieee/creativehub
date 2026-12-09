@@ -7,6 +7,7 @@ use App\Models\ServiceOrder;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -52,6 +53,62 @@ class MarketplaceTest extends TestCase
             ->assertDontSee('Portrait Premium')
             ->assertDontSee('Portrait Draft')
             ->assertDontSee('Portrait in a Mockup');
+    }
+
+    public function test_a_freelancer_can_replace_a_listing_cover_without_losing_it_on_invalid_upload(): void
+    {
+        $disk = Storage::fake('public');
+        $listing = Listing::factory()->create();
+        $fields = $listing->only(['title', 'description', 'category', 'price', 'delivery_days', 'status']);
+        $route = route('freelancer.listings.update', $listing);
+        $cover = file_get_contents(public_path('images/marketplace/1.webp'));
+
+        $this->actingAs($listing->freelancer)->put($route, [...$fields, 'image' => UploadedFile::fake()->createWithContent('cover.webp', $cover)])
+            ->assertRedirect(route('freelancer.listings'));
+        $originalUrl = $listing->refresh()->image_url;
+        $originalPath = substr($originalUrl, strlen('/storage/'));
+        $disk->assertExists($originalPath);
+        $this->get(route('products.show', $listing))->assertOk()->assertSee($originalUrl);
+
+        $this->put($route, [...$fields, 'image' => UploadedFile::fake()->create('cover.txt', 1, 'text/plain')])->assertSessionHasErrors('image');
+        $this->assertSame($originalUrl, $listing->refresh()->image_url);
+        $disk->assertExists($originalPath);
+
+        $this->put($route, [...$fields, 'image' => UploadedFile::fake()->createWithContent('replacement.webp', $cover)])
+            ->assertRedirect(route('freelancer.listings'));
+        $disk->assertExists(substr($listing->refresh()->image_url, strlen('/storage/')));
+        $disk->assertMissing($originalPath);
+    }
+
+    public function test_legacy_services_and_their_orders_are_imported_without_reusing_listing_ids(): void
+    {
+        $existing = Listing::factory()->create();
+        $categoryId = DB::table('categories')->insertGetId(['name' => 'Legacy Design', 'slug' => 'legacy-design']);
+        DB::table('services')->insert([
+            'id' => $existing->id, 'user_id' => $existing->freelancer_id, 'category_id' => $categoryId,
+            'title' => 'Legacy Service', 'slug' => 'legacy-service', 'description' => 'Design brief.',
+            'price' => 175000, 'image' => 'services/cover.webp',
+        ]);
+        $order = ServiceOrder::factory()->paid()->create(['listing_id' => null, 'freelancer_id' => null]);
+        DB::table('service_orders')->where('id', $order->id)->update(['service_id' => $existing->id]);
+
+        $migration = require database_path('migrations/2026_12_09_173707_import_legacy_services_into_listings.php');
+        $migration->up();
+
+        $imported = Listing::query()->where('legacy_service_id', $existing->id)->firstOrFail();
+        $this->assertNotSame($existing->id, $imported->id);
+        $this->assertSame('/storage/services/cover.webp', $imported->image_url);
+        $this->assertSame($imported->id, $order->refresh()->listing_id);
+        $this->assertSame($existing->freelancer_id, $order->freelancer_id);
+        $this->get(route('products.index', ['category' => 'Legacy Design']))->assertOk()->assertSeeText('Legacy Service')->assertDontSeeText($existing->title);
+        $this->actingAs($existing->freelancer)->get(route('orders.show', $order))->assertOk();
+
+        $migration->down();
+
+        $this->assertModelMissing($imported);
+        $this->assertModelExists($existing);
+        $this->assertNull($order->refresh()->listing_id);
+        $this->assertDatabaseHas('services', ['id' => $existing->id]);
     }
 
     public function test_a_buyer_can_save_and_remove_a_listing(): void

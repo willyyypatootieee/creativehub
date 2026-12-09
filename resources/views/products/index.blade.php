@@ -25,7 +25,7 @@
             @php($icons = $imageEditing ? ['camera', 'images', 'scan-face', 'image-up', 'shirt'] : ['image', 'pen-tool', 'video', 'messages-square', 'notebook-pen', 'code', 'camera', 'megaphone'])
             @foreach ($imageEditing ? $specialties : $categories as $option)
                 <a href="{{ route('products.index', $imageEditing ? ['category' => $category, 'specialty' => $option] : ['category' => $option]) }}" @class(['selected' => $option === $specialty || $option === $category])>
-                    <span><i data-lucide="{{ $icons[$loop->index] }}"></i></span>{{ $option }}
+                    <span><i data-lucide="{{ $icons[$loop->index] ?? 'tag' }}"></i></span>{{ $option }}
                 </a>
             @endforeach
         </nav>
