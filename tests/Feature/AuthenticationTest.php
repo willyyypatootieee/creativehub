@@ -38,6 +38,21 @@ class AuthenticationTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_a_new_buyer_returns_to_checkout_after_registering(): void
+    {
+        $checkoutUrl = route('checkout.show', 1);
+
+        $this->get($checkoutUrl)->assertRedirect(route('login'));
+
+        $this->post(route('register.store'), [
+            'name' => 'Buyer User',
+            'email' => 'buyer@example.com',
+            'role' => 'buyer',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ])->assertRedirect($checkoutUrl);
+    }
+
     public function test_freelancer_dashboard_requires_freelancer_role(): void
     {
         $buyer = User::factory()->create(['role' => 'buyer']);

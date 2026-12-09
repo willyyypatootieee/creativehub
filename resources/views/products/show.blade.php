@@ -1,118 +1,98 @@
 @extends('layouts.app')
 
+@section('title', $listing->title.' | KreatifHub')
 @section('styles')
-    <link rel="stylesheet" href="{{ asset('css/products.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/marketplace.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/listing-detail.css') }}">
 @endsection
 
 @section('content')
-<<<<<<< HEAD
-    <section class="products-page">
-        <a href="{{ route('products.index') }}" class="detail-button">← Kembali ke Produk</a>
+    <main class="market-wrap listing-detail">
+        <nav class="market-breadcrumb" aria-label="Jejak navigasi">
+            <a href="{{ route('products.index') }}">Layanan</a>
+            <span aria-hidden="true">/</span>
+            <a href="{{ route('products.index', ['category' => $listing->category]) }}">{{ $listing->category }}</a>
+            @if ($listing->specialty)
+                <span aria-hidden="true">/</span>
+                <a href="{{ route('products.index', ['category' => $listing->category, 'specialty' => $listing->specialty]) }}">{{ $listing->specialty }}</a>
+            @endif
+        </nav>
 
-        <div class="product-card" style="max-width: 850px; margin: 35px auto;">
-            <div class="product-info">
-                <p class="subtitle">CREATIVEHUB SERVICE</p>
-                <h1>{{ $product['name'] }}</h1>
-
-                @error('payment')
-                    <p class="payment-status-notice">{{ $message }}</p>
-                @enderror
-
-                <p style="margin-top: 15px;">{{ $product['description'] }}</p>
-=======
-<section class="product-detail-page">
-
-    <a href="{{ route('products.index') }}" class="detail-back">
-        &larr; Kembali ke Produk
-    </a>
-
-    <div class="product-detail-container">
-
-        <div class="product-detail-image">
-            <img
-                src="{{ $product['image'] }}"
-                alt="{{ $product['name'] }}"
-            >
-        </div>
-
-        <div class="product-detail-info">
-
-            <span class="product-detail-category">
-                {{ $product['category'] }}
-            </span>
->>>>>>> 39c4337 (feat: finalize responsive and error states)
-
-                <div style="margin-top: 30px;">
-                    <p style="color: #777;">Harga layanan</p>
-                    <h2 style="color: #7560a8;">{{ $product['price'] }}</h2>
-                </div>
-
-<<<<<<< HEAD
-                <div style="margin-top: 30px;">
-                    <h3>Informasi Layanan</h3>
-                    <p style="margin-top: 10px;">
-                        Layanan ini disediakan oleh penyedia jasa CreativeHub. Hubungi penyedia jasa untuk
-                        mendiskusikan kebutuhan dan detail pengerjaan.
-                    </p>
-                </div>
-
-                <div style="margin-top: 30px;">
-                    @auth
-                        @if (auth()->user()->hasRole('buyer'))
-                            <form method="POST" action="{{ route('checkout.store', $id) }}">
-                                @csrf
-                                <button type="submit" class="detail-button">Bayar dengan Midtrans</button>
-                            </form>
-                        @else
-                            <span class="product-checkout-note">Akun pembeli diperlukan untuk memesan.</span>
-                        @endif
-                    @else
-                        <a href="{{ route('login') }}" class="detail-button">Masuk untuk memesan</a>
-                    @endauth
-                </div>
-            </div>
-        </div>
-    </section>
-=======
-            <div class="product-detail-rating">
-                <span>★ {{ $product['rating'] }}</span>
-                <span>({{ $product['reviews'] }} ulasan)</span>
-            </div>
-
-            <p class="product-detail-description">
-                {{ $product['description'] }}
-            </p>
-
-            <div class="product-detail-seller">
-            <span>Disediakan oleh</span>
-
-            <h3>
-                <a href="{{ route('users.show', $product['seller_id']) }}"
-                class="seller-profile-link">
-                    {{ $product['seller'] }}
+        <header class="listing-heading">
+            <p class="listing-eyebrow">{{ $listing->specialty ?: $listing->category }}</p>
+            <h1>{{ $listing->title }}</h1>
+            <div class="listing-meta">
+                <a class="listing-creator" href="{{ route('users.show', $listing->freelancer) }}">
+                    <span class="listing-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($listing->freelancer->name, 0, 1)) }}</span>
+                    <strong>{{ $listing->freelancer->name }}</strong>
                 </a>
-            </h3>
+                <a class="listing-rating" href="#ulasan">
+                    @if ($reviews->total())
+                        <span aria-hidden="true">★</span> <strong>{{ number_format($listing->reviews_avg_rating, 1) }}</strong> <span>({{ $reviews->total() }} ulasan)</span>
+                    @else
+                        Belum ada ulasan
+                    @endif
+                </a>
+            </div>
+        </header>
 
-            <a href="{{ route('users.show', $product['seller_id']) }}"
-            class="seller-view-profile">
-                Lihat Profil Freelancer →
-            </a>
-        </div>
-
-            <div class="product-detail-price">
-                <span>Harga layanan</span>
-                <h2>{{ $product['price'] }}</h2>
+        <div class="listing-columns">
+            <div class="listing-gallery">
+                @if ($listing->image_url)
+                    <img src="{{ $listing->image_url }}" alt="{{ $listing->title }}" fetchpriority="high">
+                @else
+                    <div class="listing-cover-placeholder">
+                        <span>KREATIFHUB / LAYANAN KREATIF</span>
+                        <strong>{{ $listing->specialty ?: $listing->category }}</strong>
+                    </div>
+                @endif
             </div>
 
-            <a
-                href="{{ route('checkout.show', request()->route('product')) }}"
-                class="product-order-button"
-            >
-                Pesan Layanan
-            </a>
+            <aside class="listing-purchase" aria-labelledby="listing-price-title">
+                <p class="listing-eyebrow" id="listing-price-title">Harga layanan</p>
+                <p class="listing-price">Rp{{ number_format($listing->price, 0, ',', '.') }}</p>
+                <dl class="listing-facts">
+                    <div><dt>Estimasi pengerjaan</dt><dd>{{ $listing->delivery_days }} hari</dd></div>
+                    <div><dt>Freelancer</dt><dd><a href="{{ route('users.show', $listing->freelancer) }}">{{ $listing->freelancer->name }}</a></dd></div>
+                </dl>
+                @if (auth()->check() && ! auth()->user()->hasRole('buyer'))
+                    <p class="listing-purchase-note">Akun pembeli diperlukan untuk memesan.</p>
+                @else
+                    <a class="listing-order" href="{{ route('checkout.show', $listing) }}">Pesan Layanan <span aria-hidden="true">→</span></a>
+                    <p class="listing-purchase-note">Tinjau pesananmu sebelum membayar lewat Midtrans.</p>
+                @endif
+            </aside>
 
+            <div class="listing-information">
+                <section class="listing-section" aria-labelledby="listing-description-title">
+                    <p class="listing-eyebrow">Gambaran umum</p>
+                    <h2 id="listing-description-title">Tentang layanan ini</h2>
+                    <p class="listing-description">{{ $listing->description }}</p>
+                </section>
+
+                <section class="listing-section" aria-labelledby="listing-creator-title">
+                    <h2 id="listing-creator-title">Kenali freelancernya</h2>
+                    <div class="listing-profile">
+                        <span class="listing-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($listing->freelancer->name, 0, 1)) }}</span>
+                        <div><strong>{{ $listing->freelancer->name }}</strong><p>Freelancer di KreatifHub</p></div>
+                        <a href="{{ route('users.show', $listing->freelancer) }}">Lihat profil <span aria-hidden="true">↗</span></a>
+                    </div>
+                </section>
+
+                <section class="listing-section" id="ulasan" aria-labelledby="listing-review-title">
+                    <p class="listing-eyebrow">Dari pembeli</p>
+                    <h2 id="listing-review-title">Ulasan terverifikasi</h2>
+                    @forelse ($reviews as $review)
+                        <article class="listing-review">
+                            <div><strong><span aria-hidden="true">★</span> {{ $review->rating }}/5</strong><time datetime="{{ $review->created_at->toDateString() }}">{{ $review->created_at->translatedFormat('j M Y') }}</time></div>
+                            <p>{{ $review->body }}</p>
+                        </article>
+                    @empty
+                        <p>Belum ada ulasan untuk layanan ini.</p>
+                    @endforelse
+                    {{ $reviews->fragment('ulasan')->links('pagination::simple-bootstrap-5') }}
+                </section>
+            </div>
         </div>
-    </div>
-</section>
->>>>>>> 39c4337 (feat: finalize responsive and error states)
+    </main>
 @endsection

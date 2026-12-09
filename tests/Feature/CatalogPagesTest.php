@@ -2,12 +2,18 @@
 
 namespace Tests\Feature;
 
+use App\Models\Listing;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class CatalogPagesTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_products_index_displays_catalog_entries(): void
     {
+        $this->seed();
+
         $response = $this->get(route('products.index'));
 
         $response->assertOk();
@@ -18,11 +24,14 @@ class CatalogPagesTest extends TestCase
 
     public function test_product_show_displays_a_catalog_entry(): void
     {
-        $response = $this->get(route('products.show', ['product' => 1]));
+        $listing = Listing::factory()->create(['title' => 'Modern Brand Identity Design']);
+        $response = $this->get(route('products.show', $listing));
 
         $response->assertOk();
         $response->assertSee('Modern Brand Identity Design');
         $response->assertSee('Rp150.000');
+        $response->assertSee(route('checkout.show', $listing));
+        $response->assertDontSee('<<<<<<<');
     }
 
     public function test_unknown_product_returns_not_found(): void

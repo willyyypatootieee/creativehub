@@ -1381,6 +1381,29 @@ textarea {
     gap: 16px;
 }
 
+.kh-listing-form label {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    font-weight: 600;
+}
+
+.kh-listing-form input,
+.kh-listing-form select,
+.kh-listing-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ded8e9;
+    border-radius: 8px;
+    background: #fff;
+    font: inherit;
+    font-weight: 400;
+}
+
+.kh-listing-form button {
+    justify-self: start;
+}
+
 .kh-field {
     display: flex;
     flex-direction: column;

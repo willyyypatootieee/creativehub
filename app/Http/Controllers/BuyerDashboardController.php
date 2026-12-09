@@ -2,7 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Listing;
+use App\Models\Review;
 use App\Models\ServiceOrder;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class BuyerDashboardController extends Controller
@@ -22,22 +26,43 @@ class BuyerDashboardController extends Controller
             'pendingOrders' => $orders->where('payment_status', 'pending')->count(),
             'failedOrders' => $orders->where('payment_status', 'failed')->count(),
             'paidOrders' => $orders->where('payment_status', 'paid')->count(),
+            'savedListings' => $buyer->savedListings()->published()->with('freelancer')->latest('listing_user.created_at')->limit(3)->get(),
         ]);
     }
 
-    public function listings(): View
+    public function listings(Request $request): View
     {
-        return view('buyer.listings');
+        return view('buyer.listings', [
+            'listings' => $request->user()->savedListings()->published()->with('freelancer')->latest('listing_user.created_at')->paginate(20),
+        ]);
     }
 
-    public function messages(): View
+    public function saveListing(Request $request, Listing $listing): RedirectResponse
     {
-        return view('buyer.messages');
+        abort_unless($listing->status === 'published', 404);
+
+        $request->user()->savedListings()->newPivotStatement()->insertOrIgnore([
+            'user_id' => $request->user()->id,
+            'listing_id' => $listing->id,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return back();
     }
 
-    public function reviews(): View
+    public function removeListing(Request $request, Listing $listing): RedirectResponse
     {
-        return view('buyer.reviews');
+        $request->user()->savedListings()->detach($listing->id);
+
+        return back();
+    }
+
+    public function reviews(Request $request): View
+    {
+        return view('buyer.reviews', [
+            'reviews' => Review::query()->whereRelation('order', 'buyer_id', $request->user()->id)->with('order')->latest()->paginate(20),
+        ]);
     }
 
     public function settings(): View

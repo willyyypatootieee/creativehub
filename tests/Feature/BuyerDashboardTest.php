@@ -15,7 +15,7 @@ class BuyerDashboardTest extends TestCase
     {
         $buyer = User::factory()->create(['role' => 'buyer']);
         $otherBuyer = User::factory()->create(['role' => 'buyer']);
-        ServiceOrder::factory()->for($buyer, 'buyer')->create(['service_name' => 'Menunggu Dibayar']);
+        $pendingOrder = ServiceOrder::factory()->for($buyer, 'buyer')->create(['service_name' => 'Menunggu Dibayar']);
         ServiceOrder::factory()->for($buyer, 'buyer')->failed()->create(['service_name' => 'Pembayaran Kedaluwarsa']);
         ServiceOrder::factory()->for($buyer, 'buyer')->paid()->create(['service_name' => 'Brand Kit Sukses']);
         ServiceOrder::factory()->for($otherBuyer, 'buyer')->paid()->create(['service_name' => 'Pesanan Buyer Lain']);
@@ -31,6 +31,7 @@ class BuyerDashboardTest extends TestCase
                 'paidOrders' => 1,
             ])
             ->assertSeeText('Menunggu Dibayar')
+            ->assertSee(route('orders.show', $pendingOrder))
             ->assertSeeText('Pembayaran Kedaluwarsa')
             ->assertSeeText('Brand Kit Sukses')
             ->assertDontSeeText('Pesanan Buyer Lain');

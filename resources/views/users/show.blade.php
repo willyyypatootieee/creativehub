@@ -1,60 +1,33 @@
-
 @extends('layouts.app')
-
-@section('styles')
-    <link rel="stylesheet" href="{{ asset('css/products.css') }}">
-@endsection
-
+@section('title', $freelancer->name.' | KreatifHub')
+@section('styles')<link rel="stylesheet" href="{{ asset('css/marketplace.css') }}">@endsection
 @section('content')
-<section class="user-detail-page">
-
-    <a href="{{ route('users.index') }}" class="detail-back">
-        &larr; Kembali ke Daftar Freelancer
-    </a>
-
-    <div class="user-detail-card">
-
-        <div class="user-detail-header">
-            <div class="user-avatar">
-                {{ strtoupper(substr($user['name'], 0, 1)) }}
-            </div>
-
-            <div>
-                <span class="user-label">CREATIVEHUB MEMBER</span>
-                <h1>{{ $user['name'] }}</h1>
-                <p>{{ $user['role'] }}</p>
-            </div>
+    <main class="market-wrap workspace">
+        <a href="{{ route('users.index') }}">← Jelajahi talenta</a>
+        <header><p>FREELANCER</p><h1>{{ $freelancer->name }}</h1></header>
+        <h2>Layanan aktif</h2>
+        <div class="market-listings">
+            @forelse ($listings as $listing)
+                <article class="market-card">
+                    <a class="market-cover" href="{{ route('products.show', $listing) }}" aria-label="{{ $listing->title }}">
+                        @if ($listing->image_url)<img src="{{ $listing->image_url }}" alt="" loading="lazy">@endif
+                    </a>
+                    <h3><a href="{{ route('products.show', $listing) }}">{{ $listing->title }}</a></h3>
+                    <p>{{ $listing->reviews_avg_rating ? '★ '.number_format($listing->reviews_avg_rating, 1).' · ' : '' }}Mulai Rp{{ number_format($listing->price, 0, ',', '.') }}</p>
+                </article>
+            @empty
+                <p>Belum ada layanan aktif.</p>
+            @endforelse
         </div>
-
-        <div class="user-rating">
-            <span>★ {{ $user['rating'] }}</span>
-            <span>{{ $user['reviews'] }} ulasan</span>
-        </div>
-
-        <div class="user-detail-section">
-            <h3>Tentang Freelancer</h3>
-            <p>{{ $user['description'] }}</p>
-        </div>
-
-        <div class="user-detail-section">
-            <h3>Lokasi</h3>
-            <p>{{ $user['location'] }}</p>
-        </div>
-
-        <div class="user-detail-section">
-            <h3>Keahlian</h3>
-
-            <div class="user-skills">
-                @foreach ($user['skills'] as $skill)
-                    <span>{{ $skill }}</span>
-                @endforeach
-            </div>
-        </div>
-
-        <a href="{{ route('products.index') }}" class="user-contact-button">
-            Lihat Layanan
-        </a>
-
-    </div>
-</section>
+        {{ $listings->appends(request()->except('page'))->links('pagination::simple-bootstrap-5') }}
+        <section class="market-panel">
+            <h2>Ulasan terverifikasi</h2>
+            @forelse ($reviews as $review)
+                <article class="market-activity"><strong>★ {{ $review->rating }}/5</strong><p>{{ $review->body }}</p></article>
+            @empty
+                <p>Belum ada ulasan.</p>
+            @endforelse
+            {{ $reviews->appends(request()->except('reviews'))->links('pagination::simple-bootstrap-5') }}
+        </section>
+    </main>
 @endsection

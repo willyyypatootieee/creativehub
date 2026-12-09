@@ -3,7 +3,7 @@
     active="settings"
     title="Settings | Dasbor Kreator"
     cta-label="Buat layanan"
-    cta-modal="seller-listing-modal"
+    :cta-href="route('freelancer.listings.create')"
 >
     <div class="kh-page-head">
         <div>
@@ -136,5 +136,4 @@
         </div>
     </section>
 
-    @include('freelancer.partials.listing-modal')
 </x-dashboard-shell>

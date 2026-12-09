@@ -27,7 +27,7 @@ class AuthenticatedSessionController extends Controller
         return match ($request->user()->role) {
             'freelancer' => to_route('freelancer.dashboard'),
             'admin' => to_route('admin.dashboard'),
-            default => to_route('buyer.dashboard'),
+            default => redirect()->intended(route('buyer.dashboard')),
         };
     }
 

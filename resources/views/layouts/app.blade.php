@@ -6,34 +6,15 @@
         <title>@yield('title', 'KreatifHub')</title>
 
         <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/components/marketplace-nav.css') }}">
+        <x-page-navigation />
 
         @yield('styles')
     </head>
-    <body>
-        <nav class="main-navbar">
-            <div class="navbar-container">
-                <a href="{{ route('home') }}" class="navbar-logo">Kreatif<span>Hub.</span></a>
-
-                <div class="navbar-links">
-                    <a href="{{ route('home') }}">Beranda</a>
-                    <a href="{{ route('products.index') }}">Layanan</a>
-                    <a href="{{ route('users.index') }}">Talenta</a>
-                    <a href="{{ route('register') }}">Jadi Kreator</a>
-                    @auth
-                        <a href="{{ auth()->user()->hasRole('freelancer') ? route('freelancer.dashboard') : route('buyer.dashboard') }}">Dasbor</a>
-                    @endauth
-                </div>
-
-                @guest
-                    <a href="{{ route('login') }}" class="navbar-button">Masuk</a>
-                @else
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button class="navbar-button" type="submit">Keluar</button>
-                    </form>
-                @endguest
-            </div>
-        </nav>
+    <body data-page-navigation>
+        @section('navigation')
+            <x-marketplace-nav />
+        @show
 
         @yield('content')
 

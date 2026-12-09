@@ -2,8 +2,10 @@
 
 namespace App\Payments;
 
+use App\Exceptions\MidtransCheckoutRejected;
 use App\Models\ServiceOrder;
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
@@ -19,11 +21,10 @@ class MidtransSnapService
         $serverKey = config('services.midtrans.server_key');
 
         if (blank($serverKey)) {
-            throw new RuntimeException('Kredensial Midtrans Sandbox belum dikonfigurasi.');
+            throw new MidtransCheckoutRejected('Kredensial Midtrans belum dikonfigurasi.');
         }
 
-        $response = Http::acceptJson()
-            ->withBasicAuth($serverKey, '')
+        $response = $this->client($serverKey)
             ->post($this->snapTransactionUrl(), [
                 'transaction_details' => [
                     'order_id' => $order->order_number,
@@ -46,14 +47,42 @@ class MidtransSnapService
                 ],
             ]);
 
-        if ($response->failed()) {
-            throw new RuntimeException($response->json('error_messages.0') ?? 'Midtrans tidak dapat membuat sesi pembayaran.');
+        if (in_array($response->status(), [400, 401, 403, 422], true)) {
+            throw new MidtransCheckoutRejected('Midtrans menolak permintaan pembayaran. Silakan coba lagi.');
+        }
+
+        $token = $response->json('token');
+        $url = $response->json('redirect_url');
+        $expectedHost = parse_url($this->snapTransactionUrl(), PHP_URL_HOST);
+        if (! $response->successful() || ! is_string($token) || $token === '' || ! is_string($url)
+            || ! str_starts_with($url, 'https://'.$expectedHost.'/')) {
+            throw new RuntimeException('Midtrans did not return a valid Snap session.');
         }
 
         return [
-            'token' => $response->json('token'),
-            'redirect_url' => $response->json('redirect_url'),
+            'token' => $token,
+            'redirect_url' => $url,
         ];
+    }
+
+    /** @return array<string, mixed> */
+    public function transactionStatus(string $reference): array
+    {
+        $host = config('services.midtrans.is_production') ? 'api.midtrans.com' : 'api.sandbox.midtrans.com';
+        $reference = rawurlencode($reference);
+        $response = $this->client(config('services.midtrans.server_key'))->get("https://{$host}/v2/{$reference}/status");
+        $status = $response->json();
+
+        if (! $response->successful() || ! is_array($status) || ! is_string($status['transaction_status'] ?? null)) {
+            throw new RuntimeException('Midtrans transaction status is unavailable.');
+        }
+
+        return $status;
+    }
+
+    private function client(string $serverKey): PendingRequest
+    {
+        return Http::acceptJson()->withBasicAuth($serverKey, '')->connectTimeout(3)->timeout(10)->withoutRedirecting();
     }
 
     public function hasValidSignature(array $payload): bool
