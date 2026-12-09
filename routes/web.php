@@ -12,7 +12,8 @@ use App\Http\Controllers\MidtransWebhookController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\DB;
+
+
 
 
 
@@ -20,53 +21,24 @@ use Illuminate\Support\Facades\DB;
 // CHECKOUT
 // ==============================
 
-Route::get('/checkout/{id}', function (int $id, CatalogService $catalog) {
-
-    $product = $catalog->findProduct($id);
-
-    abort_unless($product, 404);
+Route::get('/checkout/{id}', function (int $id) {
+    $product = \App\Models\Service::with(['user', 'category'])
+        ->where('is_active', true)
+        ->findOrFail($id);
 
     return view('checkout.index', [
         'product' => $product,
         'id' => $id,
     ]);
-
 })->name('checkout.show');
 
+Route::middleware(['auth', 'role:buyer'])->group(function (): void {
+    Route::post('/checkout/{product}', [CheckoutController::class, 'store'])->name('checkout.store');
+    Route::get('/checkout/{order}/finish', [CheckoutController::class, 'finish'])->name('checkout.finish');
+    Route::get('/checkout/{order}/unfinish', [CheckoutController::class, 'unfinish'])->name('checkout.unfinish');
+    Route::get('/checkout/{order}/error', [CheckoutController::class, 'error'])->name('checkout.error');
+});
 
-
-Route::post('/checkout/{id}', function (
-    CatalogService $catalog,
-    int $id
-) {
-    $product = $catalog->findProduct($id);
-
-    abort_unless($product, 404);
-
-    $validated = request()->validate([
-        'nama' => 'required|string|max:255',
-        'email' => 'required|email|max:255',
-        'catatan' => 'nullable|string|max:1000',
-    ]);
-
-    DB::table('orders')->insert([
-        'product_id' => $id,
-        'product_name' => $product['name'],
-        'seller_name' => $product['seller'],
-        'buyer_name' => $validated['nama'],
-        'buyer_email' => $validated['email'],
-        'price' => $product['price'],
-        'catatan' => $validated['catatan'] ?? null,
-        'status' => 'Menunggu',
-        'created_at' => now(),
-        'updated_at' => now(),
-    ]);
-
-    return redirect()
-        ->route('checkout.show', $id)
-        ->with('success', 'Pesanan berhasil disimpan!');
-
-})->name('checkout.store');
 
 
 
@@ -98,12 +70,14 @@ Route::middleware(['auth', 'role:buyer'])->prefix('buyer')->name('buyer.')->grou
     Route::view('/listings', 'buyer.listings')->name('listings');
 });
 
-Route::middleware(['auth', 'role:buyer'])->group(function (): void {
-    Route::post('/checkout/{product}', [CheckoutController::class, 'store'])->name('checkout.store');
-    Route::get('/checkout/{order}/finish', [CheckoutController::class, 'finish'])->name('checkout.finish');
-    Route::get('/checkout/{order}/unfinish', [CheckoutController::class, 'unfinish'])->name('checkout.unfinish');
-    Route::get('/checkout/{order}/error', [CheckoutController::class, 'error'])->name('checkout.error');
-});
+// Freelancer - Kelola Jasa
+Route::middleware(['auth', 'role:freelancer'])
+    ->prefix('freelancer')
+    ->name('freelancer.')
+    ->group(function (): void {
+        Route::resource('services', \App\Http\Controllers\Freelancer\ServiceController::class)
+            ->except(['show']);
+    });
 
 Route::get('/freelancer/dashboard', [FreelancerDashboardController::class, 'index'])
     ->middleware(['auth', 'role:freelancer'])

@@ -8,8 +8,8 @@
 @section('content')
 <section class="checkout-page">
 
-    <a href="{{ route('products.show', $id) }}" class="detail-back">
-        &larr; Kembali ke Produk
+    <a href="{{ route('products.show', $product->id) }}" class="detail-back">
+        &larr; Kembali ke Detail Jasa
     </a>
 
     <div class="checkout-container">
@@ -18,13 +18,7 @@
             <span class="users-subtitle">CREATIVEHUB CHECKOUT</span>
 
             <h1>Pesan Layanan</h1>
-            <p>Lengkapi informasi berikut untuk melanjutkan pemesanan.</p>
-
-            @if (session('success'))
-                <div class="checkout-success">
-                    {{ session('success') }}
-                </div>
-            @endif
+            <p>Periksa pesananmu sebelum melanjutkan pembayaran.</p>
 
             @if ($errors->any())
                 <div class="checkout-error">
@@ -34,45 +28,11 @@
                 </div>
             @endif
 
-            <form action="{{ route('checkout.store', $id) }}" method="POST">
+            <form action="{{ route('checkout.store', $product->id) }}" method="POST">
                 @csrf
 
-                <div class="checkout-field">
-                    <label for="nama">Nama Lengkap</label>
-                    <input
-                        type="text"
-                        id="nama"
-                        name="nama"
-                        value="{{ old('nama') }}"
-                        placeholder="Masukkan nama lengkap"
-                        required
-                    >
-                </div>
-
-                <div class="checkout-field">
-                    <label for="email">Email</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value="{{ old('email') }}"
-                        placeholder="Masukkan email aktif"
-                        required
-                    >
-                </div>
-
-                <div class="checkout-field">
-                    <label for="catatan">Catatan Pesanan</label>
-                    <textarea
-                        id="catatan"
-                        name="catatan"
-                        rows="4"
-                        placeholder="Jelaskan kebutuhan layananmu..."
-                    >{{ old('catatan') }}</textarea>
-                </div>
-
                 <button type="submit" class="checkout-submit">
-                    Konfirmasi Pesanan
+                    Lanjutkan ke Pembayaran
                 </button>
             </form>
         </div>
@@ -81,27 +41,29 @@
             <h2>Ringkasan Pesanan</h2>
 
             <div class="checkout-product">
-                <img src="{{ $product['image'] }}" alt="{{ $product['name'] }}">
+                @if ($product->image)
+                    <img
+                        src="{{ asset('storage/' . $product->image) }}"
+                        alt="{{ $product->title }}"
+                    >
+                @endif
 
                 <div>
-                    <h3>{{ $product['name'] }}</h3>
-                    <p>{{ $product['category'] }}</p>
+                    <h3>{{ $product->title }}</h3>
+                    <p>{{ $product->category->name ?? 'Tanpa Kategori' }}</p>
                 </div>
             </div>
 
             <div class="checkout-summary-detail">
-                <span>Penyedia Layanan</span>
-                <strong>{{ $product['seller'] }}</strong>
-            </div>
-
-            <div class="checkout-summary-detail">
-                <span>Rating</span>
-                <strong>★ {{ $product['rating'] }}</strong>
+                <span>Freelancer</span>
+                <strong>{{ $product->user->name ?? 'Tidak diketahui' }}</strong>
             </div>
 
             <div class="checkout-total">
                 <span>Total Harga</span>
-                <strong>{{ $product['price'] }}</strong>
+                <strong>
+                    Rp{{ number_format($product->price, 0, ',', '.') }}
+                </strong>
             </div>
         </div>
 

@@ -19,7 +19,9 @@
 
             <nav class="creator-navigation" aria-label="Navigasi dasbor kreator">
                 <a href="#ringkasan" class="is-active"><i data-lucide="layout-dashboard"></i> Ringkasan</a>
-                <a href="#layanan"><i data-lucide="layers-3"></i> Layanan saya <span>0</span></a>
+                <a href="{{ route('freelancer.services.index') }}">
+    <i data-lucide="layers-3"></i> Layanan saya
+</a>
                 <a href="#pesanan"><i data-lucide="shopping-bag"></i> Pesanan <span>0</span></a>
                 <a href="#pesan"><i data-lucide="message-circle"></i> Pesan</a>
                 <a href="#analitik"><i data-lucide="chart-no-axes-combined"></i> Analitik</a>
@@ -41,7 +43,7 @@
                     <h1>Selamat datang, {{ str(auth()->user()->name)->before(' ') }}.</h1>
                     <p>Bangun etalase kreatifmu dan mulailah menerima proyek yang tepat.</p>
                 </div>
-                <a href="#layanan" class="creator-primary-action"><i data-lucide="plus"></i> Buat layanan</a>
+                <a href="{{ route('freelancer.services.create') }}" class="creator-primary-action"><i data-lucide="plus"></i> Buat layanan</a>
             </header>
 
             <section class="creator-stats" aria-label="Ringkasan performa">
@@ -139,7 +141,7 @@
                     </div>
                     <div>
                         <p>Tulis layanan yang spesifik, tentukan ruang lingkupnya, lalu biarkan klien yang tepat menemukanmu.</p>
-                        <a href="#" class="creator-dark-action">Buat layanan pertama <i data-lucide="arrow-right"></i></a>
+                        <a href="{{ route('freelancer.services.create') }}" class="creator-dark-action">Buat layanan pertama <i data-lucide="arrow-right"></i></a>
                     </div>
                 </article>
 

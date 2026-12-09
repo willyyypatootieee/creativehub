@@ -7,46 +7,106 @@
 
 @section('content')
 <section class="products-page">
+
     <div class="products-header">
         <p class="subtitle">CREATIVEHUB MARKETPLACE</p>
         <h1>Temukan Jasa Kreatif</h1>
         <p>
-            Temukan layanan kreatif terbaik untuk membantu
-            mewujudkan ide dan kebutuhanmu.
+            Temukan layanan kreatif terbaik dari para freelancer.
         </p>
     </div>
 
+    {{-- Pencarian dan Filter --}}
+    <form action="{{ route('products.index') }}" method="GET" class="products-filter">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Cari jasa atau nama freelancer..."
+            value="{{ request('search') }}"
+        >
+
+        <select name="category">
+            <option value="">Semua Kategori</option>
+
+            @foreach ($categories as $category)
+                <option
+                    value="{{ $category->id }}"
+                    {{ request('category') == $category->id ? 'selected' : '' }}
+                >
+                    {{ $category->name }}
+                </option>
+            @endforeach
+        </select>
+
+        <button type="submit">Cari</button>
+    </form>
+
+    {{-- Daftar Jasa --}}
     <div class="products-grid">
-        @foreach ($products as $productId => $product)
+
+        @forelse ($products as $product)
             <div class="product-card">
+
                 <div class="product-image">
-                    <img src="{{ $product['image'] }}" alt="{{ $product['name'] }}" loading="lazy">
-                    <span>{{ $product['category'] }}</span>
+                    @if ($product->image)
+                        <img
+                            src="{{ asset('storage/' . $product->image) }}"
+                            alt="{{ $product->title }}"
+                            loading="lazy"
+                        >
+                    @else
+                        <div class="product-image-placeholder">
+                            <span>{{ $product->category->name ?? 'Jasa Kreatif' }}</span>
+                        </div>
+                    @endif
+
+                    <span>{{ $product->category->name ?? 'Tanpa Kategori' }}</span>
                 </div>
 
                 <div class="product-info">
-                    <h3>{{ $product['name'] }}</h3>
-                    <p>{{ $product['description'] }}</p>
-                    <p class="product-seller">{{ $product['seller'] }} · ★ {{ $product['rating'] }} ({{ $product['reviews'] }})</p>
+
+                    <h3>{{ $product->title }}</h3>
+
+                    <p>{{ Str::limit($product->description, 100) }}</p>
+
+                    <p class="product-seller">
+                        Freelancer: {{ $product->user->name ?? 'Tidak diketahui' }}
+                    </p>
 
                     <div class="product-bottom">
-                        <strong>{{ $product['price'] }}</strong>
-                        <a href="{{ route('products.show', $productId) }}"
-                        class="detail-button">
+                        <strong>
+                            Rp{{ number_format($product->price, 0, ',', '.') }}
+                        </strong>
+
+                        <a
+                            href="{{ route('products.show', $product->id) }}"
+                            class="detail-button"
+                        >
                             Lihat Detail
                         </a>
                     </div>
+
                 </div>
             </div>
-        @endforeach
+
         @empty
-    <div class="empty-state">
-        <div class="empty-state-icon">📦</div>
-        <h3>Produk Belum Tersedia</h3>
-        <p>Belum ada layanan yang bisa ditampilkan saat ini.</p>
-        <a href="{{ route('users.index') }}">Lihat Freelancer</a>
+            <div class="empty-state">
+                <h3>Jasa Belum Tersedia</h3>
+                <p>
+                    Belum ada jasa yang sesuai dengan pencarianmu.
+                </p>
+                <a href="{{ route('products.index') }}">
+                    Lihat Semua Jasa
+                </a>
+            </div>
+        @endforelse
+
     </div>
-@endforelse
+
+    <div class="products-pagination">
+        {{ $products->links() }}
     </div>
+
 </section>
 @endsection

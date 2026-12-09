@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
     'buyer_id',
+    'service_id',
     'catalog_product_id',
     'order_number',
     'service_name',

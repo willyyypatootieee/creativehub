@@ -2,22 +2,46 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\CatalogService;
+use App\Models\Service;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class ProductController extends Controller
 {
-    public function __construct(private CatalogService $catalog) {}
-
-    public function index(): View
+    public function index(Request $request): View
     {
-        return view('products.index', ['products' => $this->catalog->products()]);
+        $products = Service::with(['user', 'category'])
+            ->where('is_active', true)
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $search = $request->search;
+
+                $query->where(function ($q) use ($search) {
+                    $q->where('title', 'like', "%{$search}%")
+                      ->orWhereHas('user', function ($userQuery) use ($search) {
+                          $userQuery->where('name', 'like', "%{$search}%");
+                      });
+                });
+            })
+            ->when($request->filled('category'), function ($query) use ($request) {
+                $query->where('category_id', $request->category);
+            })
+            ->latest()
+            ->paginate(12)
+            ->withQueryString();
+
+        $categories = \App\Models\Category::where('is_active', true)
+            ->orderBy('name')
+            ->get();
+
+        return view('products.index', compact('products', 'categories'));
     }
 
     public function show(int $id): View
     {
-        abort_unless($product = $this->catalog->findProduct($id), 404);
+        $product = Service::with(['user', 'category'])
+            ->where('is_active', true)
+            ->findOrFail($id);
 
-        return view('products.show', ['id' => $id, 'product' => $product]);
+        return view('products.show', compact('product'));
     }
 }
