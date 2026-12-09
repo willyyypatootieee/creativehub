@@ -16,14 +16,16 @@
     $navItems = $isSeller
         ? [
             ['key' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'layout-dashboard', 'href' => route('freelancer.dashboard')],
-            ['key' => 'messages', 'label' => 'Messages', 'icon' => 'message-circle', 'href' => route('freelancer.messages'), 'badge' => '3'],
+            ['key' => 'orders', 'label' => 'Pesanan', 'icon' => 'shopping-bag', 'href' => route('orders.index')],
+            ['key' => 'messages', 'label' => 'Pesan', 'icon' => 'message-circle', 'href' => route('freelancer.messages')],
             ['key' => 'listings', 'label' => 'Listings', 'icon' => 'layers-3', 'href' => route('freelancer.listings')],
             ['key' => 'reviews', 'label' => 'Reviews', 'icon' => 'star', 'href' => route('freelancer.reviews')],
             ['key' => 'settings', 'label' => 'Settings', 'icon' => 'settings-2', 'href' => route('freelancer.settings')],
         ]
         : [
             ['key' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'layout-dashboard', 'href' => route('buyer.dashboard')],
-            ['key' => 'messages', 'label' => 'Messages', 'icon' => 'message-circle', 'href' => route('buyer.messages'), 'badge' => '2'],
+            ['key' => 'orders', 'label' => 'Pesanan', 'icon' => 'shopping-bag', 'href' => route('orders.index')],
+            ['key' => 'messages', 'label' => 'Pesan', 'icon' => 'message-circle', 'href' => route('buyer.messages')],
             ['key' => 'listings', 'label' => 'Listings', 'icon' => 'bookmark', 'href' => route('buyer.listings')],
             ['key' => 'reviews', 'label' => 'Reviews', 'icon' => 'star', 'href' => route('buyer.reviews')],
             ['key' => 'settings', 'label' => 'Settings', 'icon' => 'settings-2', 'href' => route('buyer.settings')],
@@ -37,9 +39,11 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{{ $title }}</title>
         <link rel="stylesheet" href="{{ asset('css/dashboard-shell.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/components/marketplace-nav.css') }}">
         @stack('styles')
     </head>
     <body>
+        <x-marketplace-nav />
         <div class="kh-shell" data-kh-shell>
             <div class="kh-backdrop" data-kh-backdrop></div>
 
@@ -100,10 +104,6 @@
                         <button type="button" class="kh-mobile-menu-btn" data-kh-mobile-toggle aria-label="Buka menu">
                             <i data-lucide="menu"></i>
                         </button>
-                        <div class="kh-search-box">
-                            <i data-lucide="search"></i>
-                            <input type="search" placeholder="{{ $searchPlaceholder }}" aria-label="Pencarian">
-                        </div>
                     </div>
 
                     <div class="kh-topbar-right">

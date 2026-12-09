@@ -25,6 +25,6 @@ class RegisteredUserController extends Controller
 
         return $user->hasRole('freelancer')
             ? to_route('freelancer.dashboard')
-            : to_route('buyer.dashboard');
+            : redirect()->intended(route('buyer.dashboard'));
     }
 }

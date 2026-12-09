@@ -2,42 +2,70 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Listing;
 use App\Models\ServiceOrder;
 use App\Payments\MidtransSnapService;
-use App\Services\CatalogService;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
-use Throwable;
+use RuntimeException;
 
 class CheckoutController extends Controller
 {
     public function __construct(
-        private CatalogService $catalog,
         private MidtransSnapService $midtrans,
     ) {}
 
-    public function store(int $product): RedirectResponse
+    public function show(Request $request, Listing $product): View
     {
-        abort_unless($catalogProduct = $this->catalog->findProduct($product), 404);
+        abort_unless($product->status === 'published', 404);
 
-        $grossAmount = $catalogProduct['amount'];
+        return view('checkout.index', [
+            'listing' => $product->load('freelancer'),
+            'buyer' => $request->user(),
+        ]);
+    }
+
+    public function store(Request $request, Listing $product): RedirectResponse
+    {
+        abort_unless($product->status === 'published', 404);
+
+        $validated = $request->validate([
+            'buyer_notes' => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        $grossAmount = $product->price;
+        $platformFee = (int) round($grossAmount * 0.10);
         $order = ServiceOrder::create([
-            'buyer_id' => auth()->id(),
-            'catalog_product_id' => $product,
+            'buyer_id' => $request->user()->id,
+            'catalog_product_id' => $product->id,
+            'listing_id' => $product->id,
+            'freelancer_id' => $product->freelancer_id,
             'order_number' => 'KH-'.Str::upper(Str::ulid()),
-            'service_name' => $catalogProduct['name'],
+            'service_name' => $product->title,
+            'service_description' => $product->description,
+            'delivery_days' => $product->delivery_days,
+            'buyer_notes' => $validated['buyer_notes'] ?? null,
             'gross_amount' => $grossAmount,
-            'platform_fee' => (int) round($grossAmount * 0.10),
-            'creator_amount' => (int) round($grossAmount * 0.90),
+            'platform_fee' => $platformFee,
+            'creator_amount' => $grossAmount - $platformFee,
         ]);
 
         try {
             $transaction = $this->midtrans->createTransaction($order->load('buyer'));
-        } catch (Throwable $exception) {
+        } catch (ConnectionException $exception) {
+            report($exception);
+
+            return to_route('orders.show', $order)
+                ->with('success', 'Midtrans belum mengonfirmasi sesi pembayaran. Periksa status pesanan sebelum mencoba kembali.');
+        } catch (RuntimeException $exception) {
             $order->delete();
 
-            return back()->withErrors(['payment' => $exception->getMessage()]);
+            return to_route('checkout.show', $product)
+                ->withErrors(['payment' => $exception->getMessage()])
+                ->withInput($validated);
         }
 
         $order->update([
@@ -60,7 +88,7 @@ class CheckoutController extends Controller
         $this->authorizeOrder($order);
 
         return to_route('checkout.finish', $order)
-            ->with('payment_notice', 'Pembayaran belum selesai. Kamu dapat melanjutkan dari riwayat pesanan setelah fitur tersebut tersedia.');
+            ->with('payment_notice', 'Pembayaran belum selesai. Jika masih menunggu, kamu bisa melanjutkan pembayaran dari halaman ini.');
     }
 
     public function error(ServiceOrder $order): RedirectResponse

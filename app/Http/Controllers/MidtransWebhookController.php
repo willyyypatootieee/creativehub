@@ -14,7 +14,7 @@ class MidtransWebhookController extends Controller
         $payload = $request->validate([
             'order_id' => ['required', 'string', 'max:50'],
             'status_code' => ['required', 'string'],
-            'gross_amount' => ['required'],
+            'gross_amount' => ['required', 'numeric'],
             'transaction_status' => ['required', 'string'],
             'signature_key' => ['required', 'string'],
             'transaction_id' => ['nullable', 'string'],
@@ -29,14 +29,16 @@ class MidtransWebhookController extends Controller
 
         $status = $this->paymentStatus($payload);
 
-        $order->update([
-            'payment_status' => $status,
-            'midtrans_transaction_id' => $payload['transaction_id'] ?? $order->midtrans_transaction_id,
-            'payment_type' => $payload['payment_type'] ?? $order->payment_type,
-            'paid_at' => $status === 'paid' ? now() : $order->paid_at,
-            'cancelled_at' => $status === 'failed' ? now() : $order->cancelled_at,
-            'midtrans_payload' => $payload,
-        ]);
+        ServiceOrder::query()->whereKey($order->id)
+            ->whereIn('payment_status', $status === 'paid' ? ['pending', 'failed'] : ['pending'])
+            ->update([
+                'payment_status' => $status,
+                'midtrans_transaction_id' => $payload['transaction_id'] ?? $order->midtrans_transaction_id,
+                'payment_type' => $payload['payment_type'] ?? $order->payment_type,
+                'paid_at' => $status === 'paid' ? now() : $order->paid_at,
+                'cancelled_at' => $status === 'failed' ? now() : null,
+                'midtrans_payload' => json_encode($payload, JSON_THROW_ON_ERROR),
+            ]);
 
         return response()->json(['message' => 'Notification received.']);
     }

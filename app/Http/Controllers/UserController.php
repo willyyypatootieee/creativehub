@@ -2,22 +2,26 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\CatalogService;
+use App\Models\Listing;
+use App\Models\Review;
+use App\Models\User;
 use Illuminate\View\View;
 
 class UserController extends Controller
 {
-    public function __construct(private CatalogService $catalog) {}
-
     public function show(int $id): View
     {
-        abort_unless($user = $this->catalog->findUser($id), 404);
+        $freelancer = User::query()->where('role', 'freelancer')->findOrFail($id);
 
-        return view('users.show', compact('user'));
+        return view('users.show', [
+            'freelancer' => $freelancer,
+            'listings' => Listing::published()->whereBelongsTo($freelancer, 'freelancer')->withAvg('reviews', 'rating')->paginate(12),
+            'reviews' => Review::query()->whereRelation('order', 'freelancer_id', $freelancer->id)->latest()->paginate(8, pageName: 'reviews'),
+        ]);
     }
 
     public function index(): View
     {
-        return view('users.index', ['people' => $this->catalog->people()]);
+        return view('users.index', ['people' => User::query()->where('role', 'freelancer')->orderBy('name')->paginate(24)]);
     }
 }

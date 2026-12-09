@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('styles')
@@ -8,7 +7,7 @@
 @section('content')
 <section class="checkout-page">
 
-    <a href="{{ route('products.show', $id) }}" class="detail-back">
+    <a href="{{ route('products.show', $listing) }}" class="detail-back">
         &larr; Kembali ke Produk
     </a>
 
@@ -18,61 +17,36 @@
             <span class="users-subtitle">CREATIVEHUB CHECKOUT</span>
 
             <h1>Pesan Layanan</h1>
-            <p>Lengkapi informasi berikut untuk melanjutkan pemesanan.</p>
+            <p>Periksa ringkasan pesanan sebelum melanjutkan ke pembayaran Midtrans.</p>
 
-            @if (session('success'))
-                <div class="checkout-success">
-                    {{ session('success') }}
-                </div>
-            @endif
+            @error('payment')
+                <p class="checkout-error" role="alert">{{ $message }}</p>
+            @enderror
 
-            @if ($errors->any())
-                <div class="checkout-error">
-                    @foreach ($errors->all() as $error)
-                        <p>{{ $error }}</p>
-                    @endforeach
-                </div>
-            @endif
-
-            <form action="{{ route('checkout.store', $id) }}" method="POST">
+            <form action="{{ route('checkout.store', $listing) }}" method="POST">
                 @csrf
 
                 <div class="checkout-field">
-                    <label for="nama">Nama Lengkap</label>
-                    <input
-                        type="text"
-                        id="nama"
-                        name="nama"
-                        value="{{ old('nama') }}"
-                        placeholder="Masukkan nama lengkap"
-                        required
-                    >
+                    <strong>{{ $buyer->name }}</strong>
+                    <p>{{ $buyer->email }}</p>
                 </div>
 
                 <div class="checkout-field">
-                    <label for="email">Email</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value="{{ old('email') }}"
-                        placeholder="Masukkan email aktif"
-                        required
-                    >
-                </div>
-
-                <div class="checkout-field">
-                    <label for="catatan">Catatan Pesanan</label>
+                    <label for="buyer_notes">Catatan Pesanan (opsional)</label>
                     <textarea
-                        id="catatan"
-                        name="catatan"
+                        id="buyer_notes"
+                        name="buyer_notes"
                         rows="4"
+                        maxlength="1000"
                         placeholder="Jelaskan kebutuhan layananmu..."
-                    >{{ old('catatan') }}</textarea>
+                    >{{ old('buyer_notes') }}</textarea>
+                    @error('buyer_notes')
+                        <p class="checkout-error" role="alert">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <button type="submit" class="checkout-submit">
-                    Konfirmasi Pesanan
+                    Bayar dengan Midtrans
                 </button>
             </form>
         </div>
@@ -81,27 +55,29 @@
             <h2>Ringkasan Pesanan</h2>
 
             <div class="checkout-product">
-                <img src="{{ $product['image'] }}" alt="{{ $product['name'] }}">
+                @if ($listing->image_url)
+                    <img src="{{ $listing->image_url }}" alt="">
+                @endif
 
                 <div>
-                    <h3>{{ $product['name'] }}</h3>
-                    <p>{{ $product['category'] }}</p>
+                    <h3>{{ $listing->title }}</h3>
+                    <p>{{ $listing->category }}</p>
                 </div>
             </div>
 
             <div class="checkout-summary-detail">
                 <span>Penyedia Layanan</span>
-                <strong>{{ $product['seller'] }}</strong>
+                <strong>{{ $listing->freelancer->name }}</strong>
             </div>
 
             <div class="checkout-summary-detail">
-                <span>Rating</span>
-                <strong>★ {{ $product['rating'] }}</strong>
+                <span>Estimasi pengerjaan</span>
+                <strong>{{ $listing->delivery_days }} hari</strong>
             </div>
 
             <div class="checkout-total">
                 <span>Total Harga</span>
-                <strong>{{ $product['price'] }}</strong>
+                <strong>Rp{{ number_format($listing->price, 0, ',', '.') }}</strong>
             </div>
         </div>
 

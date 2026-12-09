@@ -75,8 +75,7 @@
         <div class="kh-dashboard-col">
             <article class="kh-card">
                 <div class="kh-card-header">
-                    <h2 class="kh-card-title">Pesanan &amp; jadwal proyek</h2>
-                    <a href="{{ route('buyer.listings') }}" class="kh-link">Lihat semua</a>
+                    <h2 class="kh-card-title">Pesanan terbaru &amp; jadwal proyek</h2>
                 </div>
 
                 <div class="kh-calendar" data-kh-calendar>
@@ -101,6 +100,7 @@
                             $paymentStatus = match ($order->payment_status) {
                                 'paid' => ['label' => 'Sukses', 'class' => 'is-paid'],
                                 'failed' => ['label' => 'Kedaluwarsa / gagal', 'class' => 'is-failed'],
+                                'refunded' => ['label' => 'Dana dikembalikan', 'class' => 'is-failed'],
                                 default => ['label' => 'Menunggu pembayaran', 'class' => 'is-pending'],
                             };
                         @endphp
@@ -115,6 +115,7 @@
                                 <div class="kh-booking-footer">
                                     <strong>Rp{{ number_format($order->gross_amount, 0, ',', '.') }}</strong>
                                     <span class="kh-badge {{ $paymentStatus['class'] }}">{{ $paymentStatus['label'] }}</span>
+                                    <a href="{{ route('orders.show', $order) }}" class="kh-link">Detail pesanan</a>
                                 </div>
                             </div>
                         </article>
@@ -148,71 +149,40 @@
 
             <article class="kh-card">
                 <div class="kh-card-header">
-                    <h2 class="kh-card-title">Messages</h2>
-                    <a href="{{ route('buyer.messages') }}" class="kh-link">View all</a>
+                    <h2 class="kh-card-title">Pesan pesanan</h2>
+                    <a href="{{ route('buyer.messages') }}" class="kh-link">Buka pesan</a>
                 </div>
-                <div class="kh-mini-messages">
-                    <a href="{{ route('buyer.messages') }}" class="kh-mini-msg">
-                        <div class="kh-msg-avatar">CS<span class="kh-unread-dot"></span></div>
-                        <div class="kh-mini-msg-body">
-                            <strong>Creative Studio</strong>
-                            <p>Halo, apakah revisi warna sudah sesuai?</p>
-                        </div>
-                        <span class="kh-mini-msg-time">09:20</span>
-                    </a>
-                    <a href="{{ route('buyer.messages') }}" class="kh-mini-msg">
-                        <div class="kh-msg-avatar">MC<span class="kh-unread-dot"></span></div>
-                        <div class="kh-mini-msg-body">
-                            <strong>Motion Creator</strong>
-                            <p>Draft animasi 15 detik siap ditinjau.</p>
-                        </div>
-                        <span class="kh-mini-msg-time">Kemarin</span>
-                    </a>
-                    <a href="{{ route('buyer.messages') }}" class="kh-mini-msg">
-                        <div class="kh-msg-avatar">NA</div>
-                        <div class="kh-mini-msg-body">
-                            <strong>Nadia UI/UX</strong>
-                            <p>File Figma sudah saya bagikan ya.</p>
-                        </div>
-                        <span class="kh-mini-msg-time">2 hari lalu</span>
-                    </a>
-                </div>
+                <p>Diskusikan brief, lihat kiriman, dan minta revisi dari ruang kerja pesanan.</p>
             </article>
         </div>
     </section>
 
     <section class="kh-card">
         <div class="kh-card-header">
-            <h2 class="kh-card-title">Favourite listings</h2>
-            <a href="{{ route('buyer.listings') }}" class="kh-link">View all</a>
+            <h2 class="kh-card-title">Layanan tersimpan</h2>
+            <a href="{{ route('buyer.listings') }}" class="kh-link">Lihat semua</a>
         </div>
         <div class="kh-listings-grid">
-            @foreach ([
-                ['title' => 'Brand Identity & Logo Kit', 'cat' => 'Graphic Design', 'creator' => 'Creative Studio', 'rating' => '4.9 (85)', 'price' => 'Rp450.000'],
-                ['title' => 'UI/UX Landing Page Design', 'cat' => 'UI/UX Design', 'creator' => 'Nadia Studio', 'rating' => '4.9 (62)', 'price' => 'Rp650.000'],
-                ['title' => 'Reels & Motion Video Edit', 'cat' => 'Video Editing', 'creator' => 'Motion Creator', 'rating' => '4.8 (41)', 'price' => 'Rp320.000'],
-            ] as $item)
+            @forelse ($savedListings as $listing)
                 <article class="kh-listing-card">
                     <div class="kh-listing-cover">
-                        <span class="kh-listing-cover-tag">{{ $item['cat'] }}</span>
-                        <button type="button" class="kh-listing-fav" aria-label="Simpan layanan">
-                            <i data-lucide="heart" style="width:16px;height:16px;fill:currentColor"></i>
-                        </button>
+                        <span class="kh-listing-cover-tag">{{ $listing->category }}</span>
                         <i data-lucide="layers" style="width:36px;height:36px"></i>
                     </div>
                     <div class="kh-listing-body">
                         <div class="kh-listing-title-row">
-                            <h3>{{ $item['title'] }}</h3>
-                            <span class="kh-rating-inline"><i data-lucide="star"></i> {{ $item['rating'] }}</span>
+                            <h3>{{ $listing->title }}</h3>
                         </div>
-                        <p class="kh-listing-sub">Oleh {{ $item['creator'] }}</p>
+                        <p class="kh-listing-sub">Oleh {{ $listing->freelancer->name }}</p>
                         <div class="kh-listing-price-row">
-                            <strong>Mulai {{ $item['price'] }}</strong>
-                            <a href="{{ route('products.index') }}" class="kh-link">Pesan</a>
+                            <strong>Mulai Rp{{ number_format($listing->price, 0, ',', '.') }}</strong>
+                            <a href="{{ route('products.show', $listing) }}" class="kh-link">Lihat layanan</a>
                         </div>
                     </div>
                 </article>
-            @endforeach
+            @empty
+                <p>Belum ada layanan tersimpan.</p>
+            @endforelse
         </div>
     </section>
 </x-dashboard-shell>

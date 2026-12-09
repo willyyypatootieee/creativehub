@@ -9,12 +9,15 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 #[Fillable([
     'buyer_id',
     'catalog_product_id',
     'order_number',
     'service_name',
+    'buyer_notes',
     'gross_amount',
     'platform_fee',
     'creator_amount',
@@ -26,6 +29,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'paid_at',
     'cancelled_at',
     'midtrans_payload',
+    'listing_id',
+    'freelancer_id',
+    'service_description',
+    'delivery_days',
+    'work_status',
+    'payout_status',
 ])]
 #[Hidden(['snap_token'])]
 class ServiceOrder extends Model
@@ -36,6 +45,21 @@ class ServiceOrder extends Model
     public function buyer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'buyer_id');
+    }
+
+    public function freelancer(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'freelancer_id');
+    }
+
+    public function activities(): HasMany
+    {
+        return $this->hasMany(OrderActivity::class)->orderBy('id');
+    }
+
+    public function review(): HasOne
+    {
+        return $this->hasOne(Review::class);
     }
 
     protected function scopePending(Builder $query): Builder

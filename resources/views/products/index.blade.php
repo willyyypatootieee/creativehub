@@ -1,148 +1,102 @@
-
 @extends('layouts.app')
 
-@section('styles')
-    <link rel="stylesheet" href="{{ asset('css/products.css') }}">
+@php($imageEditing = $category === 'Image Editing')
+@section('title', ($category ?: 'Jelajahi Layanan').' | KreatifHub')
+@section('styles')<link rel="stylesheet" href="{{ asset('css/marketplace.css') }}">@endsection
+
+@section('navigation')
+    <x-marketplace-nav :category="$category" :search="$search" />
 @endsection
 
 @section('content')
-<section class="products-page">
+    <main class="market-wrap market-catalog">
+        <nav class="market-breadcrumb" aria-label="Jejak navigasi">
+            <a href="{{ route('home') }}" aria-label="Beranda"><i data-lucide="house"></i></a><span>/</span>
+            @if ($imageEditing)
+                <a href="{{ route('products.index', ['category' => 'Graphics & Design']) }}">Graphics &amp; Design</a>
+            @else
+                <a href="{{ route('products.index') }}">Layanan</a>
+            @endif
+        </nav>
+        <h1>{{ $category ?: 'Jelajahi Layanan' }}</h1>
+        <p class="market-subtitle">{{ $imageEditing ? 'Sempurnakan visualmu bersama editor profesional, dari foto produk hingga potret.' : 'Temukan talenta independen untuk mewujudkan proyek kreatifmu.' }}</p>
 
-    {{-- Header --}}
-    <div class="products-header">
-        <p class="subtitle">CREATIVEHUB MARKETPLACE</p>
-        <h1>Temukan Jasa Kreatif</h1>
-        <p>
-            Temukan layanan kreatif terbaik untuk membantu
-            mewujudkan ide dan kebutuhanmu.
-        </p>
-    </div>
-
-    {{-- Search dan Filter --}}
-    <form action="{{ route('products.index') }}"
-          method="GET"
-          class="products-filter">
-
-        <div class="search-box">
-            <input
-                type="text"
-                name="search"
-                placeholder="Cari jasa kreatif..."
-                value="{{ $search ?? '' }}"
-            >
-            <button type="submit">Cari</button>
-        </div>
-
-        <div class="filter-options">
-
-            <select name="category">
-                <option value="">Semua Kategori</option>
-
-                @foreach ($categories as $category)
-                    <option
-                        value="{{ $category }}"
-                        {{ ($selectedCategory ?? '') === $category ? 'selected' : '' }}
-                    >
-                        {{ $category }}
-                    </option>
-                @endforeach
-            </select>
-
-            <select name="sort">
-                <option value="">Urutkan</option>
-                <option value="low" {{ ($sort ?? '') === 'low' ? 'selected' : '' }}>
-                    Harga Terendah
-                </option>
-                <option value="high" {{ ($sort ?? '') === 'high' ? 'selected' : '' }}>
-                    Harga Tertinggi
-                </option>
-                <option value="rating" {{ ($sort ?? '') === 'rating' ? 'selected' : '' }}>
-                    Rating Tertinggi
-                </option>
-            </select>
-
-            <button type="submit" class="filter-button">
-                Terapkan Filter
-            </button>
-
-            <a href="{{ route('products.index') }}" class="reset-button">
-                Reset
-            </a>
-
-        </div>
-    </form>
-
-    {{-- Jumlah Produk --}}
-    <div class="products-result">
-        <h2>Daftar Layanan Kreatif</h2>
-        <p>{{ count($products) }} layanan ditemukan</p>
-    </div>
-
-    {{-- Daftar Produk --}}
-    @if (count($products) > 0)
-
-        <div class="products-grid">
-
-            @foreach ($products as $productId => $product)
-
-                <div class="product-card">
-
-                    <div class="product-image">
-                        <img
-                            src="{{ $product['image'] }}"
-                            alt="{{ $product['name'] }}"
-                            loading="lazy"
-                        >
-
-                        <span>{{ $product['category'] }}</span>
-                    </div>
-
-                    <div class="product-info">
-
-                        <h3>{{ $product['name'] }}</h3>
-
-                        <p>{{ $product['description'] }}</p>
-
-                        <p class="product-seller">
-                            {{ $product['seller'] }}
-                            · ★ {{ $product['rating'] }}
-                            ({{ $product['reviews'] }} ulasan)
-                        </p>
-
-                        <div class="product-bottom">
-
-                            <strong>{{ $product['price'] }}</strong>
-
-                            <a
-                                href="{{ route('products.show', $productId) }}"
-                                class="detail-button"
-                            >
-                                Lihat Detail
-                            </a>
-
-                        </div>
-                    </div>
-                </div>
-
+        <nav class="market-specialties" aria-label="{{ $imageEditing ? 'Spesialisasi edit foto' : 'Kategori layanan' }}">
+            @php($icons = $imageEditing ? ['camera', 'images', 'scan-face', 'image-up', 'shirt'] : ['image', 'pen-tool', 'video', 'messages-square', 'notebook-pen', 'code', 'camera', 'megaphone'])
+            @foreach ($imageEditing ? $specialties : $categories as $option)
+                <a href="{{ route('products.index', $imageEditing ? ['category' => $category, 'specialty' => $option] : ['category' => $option]) }}" @class(['selected' => $option === $specialty || $option === $category])>
+                    <span><i data-lucide="{{ $icons[$loop->index] }}"></i></span>{{ $option }}
+                </a>
             @endforeach
+        </nav>
 
+        <form class="market-filter-form" method="GET" action="{{ route('products.index') }}">
+            @if ($search)<input type="hidden" name="search" value="{{ $search }}">@endif
+            @if ($category)<input type="hidden" name="category" value="{{ $category }}">@endif
+            <div class="market-filters">
+                <a href="{{ route('products.index', $category ? ['category' => $category] : []) }}"><i data-lucide="sliders-horizontal"></i> Semua</a>
+                <label>Budget
+                    <select name="budget" aria-label="Budget maksimum">
+                        <option value="">Semua harga</option>
+                        @foreach ([150000, 250000, 500000, 1000000] as $amount)
+                            <option value="{{ $amount }}" @selected($budget === $amount)>≤ Rp{{ number_format($amount, 0, ',', '.') }}</option>
+                        @endforeach
+                    </select>
+                </label>
+                @if ($imageEditing)
+                    <label>Spesialisasi
+                        <select name="specialty" aria-label="Spesialisasi">
+                            <option value="">Semua</option>
+                            @foreach ($specialties as $option)<option @selected($specialty === $option)>{{ $option }}</option>@endforeach
+                        </select>
+                    </label>
+                @endif
+                <button type="submit">Terapkan</button>
+            </div>
+            <div class="market-results">
+                <p>{{ number_format($listings->total(), 0, ',', '.') }} layanan @if ($search) untuk “{{ $search }}” @endif</p>
+                <label>Urutkan:
+                    <select name="sort" aria-label="Urutkan layanan" onchange="this.form.requestSubmit()">
+                        @foreach (['popular' => 'Terlaris', 'rating' => 'Rating tertinggi', 'low' => 'Harga terendah', 'high' => 'Harga tertinggi', 'newest' => 'Terbaru'] as $value => $label)
+                            <option value="{{ $value }}" @selected($sort === $value)>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                </label>
+            </div>
+        </form>
+
+        <div class="market-listings">
+            @forelse ($listings as $listing)
+                <article class="market-card">
+                    <div class="market-media">
+                        <a class="market-cover" href="{{ route('products.show', $listing) }}" aria-label="{{ $listing->title }}">
+                            @if ($listing->image_url)<img src="{{ $listing->image_url }}" alt="" loading="{{ $loop->index < 4 ? 'eager' : 'lazy' }}">@endif
+                        </a>
+                        @if (auth()->user()?->hasRole('buyer'))
+                            @php($saved = in_array($listing->id, $savedListingIds, true))
+                            <form method="POST" action="{{ route($saved ? 'buyer.listings.destroy' : 'buyer.listings.store', $listing) }}">
+                                @csrf
+                                @if ($saved) @method('DELETE') @endif
+                                <button type="submit" class="market-heart" aria-label="{{ $saved ? 'Hapus dari simpanan' : 'Simpan layanan' }}" aria-pressed="{{ $saved ? 'true' : 'false' }}"><i data-lucide="heart"></i></button>
+                            </form>
+                        @elseif (auth()->guest())
+                            <a href="{{ route('login') }}" class="market-heart" aria-label="Masuk untuk menyimpan layanan"><i data-lucide="heart"></i></a>
+                        @endif
+                    </div>
+                    <a class="market-seller" href="{{ route('users.show', $listing->freelancer) }}">
+                        <span>{{ mb_substr($listing->freelancer->name, 0, 1) }}</span>{{ $listing->freelancer->name }}
+                        @if ($listing->specialty)<small>{{ $listing->specialty }}</small>@endif
+                    </a>
+                    <h2><a href="{{ route('products.show', $listing) }}">{{ $listing->title }}</a></h2>
+                    <p class="market-rating">@if ($listing->reviews_count)<strong>★ {{ number_format($listing->reviews_avg_rating, 1) }}</strong> ({{ $listing->reviews_count }}) @else Belum ada ulasan @endif</p>
+                    <strong class="market-price">Mulai Rp{{ number_format($listing->price, 0, ',', '.') }}</strong>
+                </article>
+            @empty
+                <div class="market-empty"><h2>Belum ada layanan yang cocok</h2><p>Coba kata kunci lain atau hapus filter.</p><a href="{{ route('products.index') }}">Lihat semua layanan</a></div>
+            @endforelse
         </div>
-
-    @else
-
-        <div class="products-empty">
-            <h3>Produk Tidak Ditemukan</h3>
-            <p>
-                Maaf, layanan yang kamu cari belum tersedia.
-                Coba gunakan kata kunci atau kategori lain.
-            </p>
-
-            <a href="{{ route('products.index') }}">
-                Lihat Semua Produk
-            </a>
-        </div>
-
-    @endif
-
-</section>
+        {{ $listings->links('pagination::simple-bootstrap-5') }}
+    </main>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>window.lucide?.createIcons();</script>
 @endsection
