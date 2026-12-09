@@ -154,6 +154,21 @@ class CheckoutTest extends TestCase
             config('services.midtrans.server_key'),
         ]));
 
+        $statusUrl = 'https://api.sandbox.midtrans.com/v2/midtrans-transaction-1/status';
+        Http::preventStrayRequests()->fake([
+            $statusUrl => Http::sequence()
+                ->pushStatus(503)
+                ->push([...$payload, 'transaction_status' => 'capture', 'fraud_status' => 'challenge'])
+                ->push($payload)
+                ->push([...$payload, 'transaction_status' => 'pending']),
+        ]);
+
+        $this->postJson(route('midtrans.notifications'), $payload)->assertStatus(503);
+        $this->assertSame('pending', $order->refresh()->payment_status);
+
+        $this->postJson(route('midtrans.notifications'), $payload)->assertOk();
+        $this->assertSame('pending', $order->refresh()->payment_status);
+
         $this->postJson(route('midtrans.notifications'), $payload)->assertOk();
 
         $order->refresh();
@@ -179,5 +194,24 @@ class CheckoutTest extends TestCase
             'transaction_status' => 'settlement',
             'signature_key' => 'invalid',
         ])->assertForbidden();
+    }
+
+    public function test_an_uncertain_snap_response_keeps_the_order_and_does_not_redirect_to_an_untrusted_url(): void
+    {
+        config()->set('services.midtrans.server_key', 'SB-Mid-server-test');
+        Http::preventStrayRequests()->fake([
+            'app.sandbox.midtrans.com/snap/v1/transactions' => Http::response([
+                'token' => 'unexpected-token',
+                'redirect_url' => 'https://example.org/payment',
+            ], 201),
+        ]);
+
+        $response = $this->actingAs(User::factory()->create(['role' => 'buyer']))
+            ->post(route('checkout.store', Listing::factory()->create()));
+
+        $order = ServiceOrder::query()->sole();
+        $response->assertRedirect(route('orders.show', $order));
+        $this->assertSame('pending', $order->payment_status);
+        $this->assertNull($order->snap_redirect_url);
     }
 }

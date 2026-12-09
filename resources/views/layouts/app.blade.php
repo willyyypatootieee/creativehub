@@ -7,10 +7,11 @@
 
         <link rel="stylesheet" href="{{ asset('css/app.css') }}">
         <link rel="stylesheet" href="{{ asset('css/components/marketplace-nav.css') }}">
+        <x-page-navigation />
 
         @yield('styles')
     </head>
-    <body>
+    <body data-page-navigation>
         @section('navigation')
             <x-marketplace-nav />
         @show

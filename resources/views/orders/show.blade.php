@@ -27,17 +27,13 @@
                         <strong>{{ $activityLabels[$activity->type] }} · {{ $activity->author->name }}</strong>
                         <small>{{ $activity->created_at->format('d M Y, H:i') }}</small>
                         @if ($activity->body) <p>{{ $activity->body }}</p> @endif
-                        @if ($activity->file_path) <a href="{{ route('orders.download', [$order, $activity]) }}">Unduh {{ $activity->file_name }}</a> @endif
+                        @if ($activity->file_path) <a href="{{ route('orders.download', [$order, $activity]) }}" download>Unduh {{ $activity->file_name }}</a> @endif
                     </article>
                 @empty
                     <p>Belum ada aktivitas.</p>
                 @endforelse
                 @if ($paid && ($isBuyer || $isSeller) && $order->freelancer_id)
-                    <form method="POST" action="{{ route('orders.update', [$order, 'message']) }}">
-                        @csrf
-                        <label>Pesan <textarea name="body" required maxlength="3000" rows="3"></textarea></label>
-                        <button type="submit">Kirim pesan</button>
-                    </form>
+                    <a class="market-button" href="{{ route($isBuyer ? 'buyer.messages' : 'freelancer.messages', ['order' => $order->id]) }}">Buka chat pesanan</a>
                 @endif
                 @if ($order->review)
                     <div class="market-activity"><strong>★ {{ $order->review->rating }}/5 · Ulasan terverifikasi</strong><p>{{ $order->review->body }}</p></div>

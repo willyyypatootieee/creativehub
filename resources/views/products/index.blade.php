@@ -30,7 +30,7 @@
             @endforeach
         </nav>
 
-        <form class="market-filter-form" method="GET" action="{{ route('products.index') }}">
+        <form class="market-filter-form" method="GET" action="{{ route('products.index') }}" data-page-form>
             @if ($search)<input type="hidden" name="search" value="{{ $search }}">@endif
             @if ($category)<input type="hidden" name="category" value="{{ $category }}">@endif
             <div class="market-filters">
@@ -97,6 +97,4 @@
         </div>
         {{ $listings->links('pagination::simple-bootstrap-5') }}
     </main>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>window.lucide?.createIcons();</script>
 @endsection

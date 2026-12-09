@@ -62,6 +62,24 @@ class ServiceOrder extends Model
         return $this->hasOne(Review::class);
     }
 
+    public function messages(): HasMany
+    {
+        return $this->hasMany(OrderActivity::class)->where('type', 'message');
+    }
+
+    protected function scopeChatFor(Builder $query, User $user): Builder
+    {
+        $participant = match ($user->role) {
+            'buyer' => 'buyer_id',
+            'freelancer' => 'freelancer_id',
+            default => null,
+        };
+
+        return $participant === null
+            ? $query->whereRaw('1 = 0')
+            : $query->paid()->whereNotNull('freelancer_id')->where($participant, $user->id);
+    }
+
     protected function scopePending(Builder $query): Builder
     {
         return $query->where('payment_status', 'pending');

@@ -11,6 +11,7 @@ use App\Http\Controllers\Freelancer\ListingController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MidtransWebhookController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\OrderMessageController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -35,6 +36,10 @@ Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->midd
 Route::post('/midtrans/notifications', MidtransWebhookController::class)->name('midtrans.notifications');
 
 Route::middleware(['auth', 'role:buyer,freelancer'])->get('/orders', [OrderController::class, 'index'])->name('orders.index');
+Route::middleware(['auth', 'role:buyer,freelancer'])->group(function (): void {
+    Route::get('/orders/{order}/messages/stream', [OrderMessageController::class, 'stream'])->name('orders.messages.stream');
+    Route::post('/orders/{order}/messages', [OrderMessageController::class, 'store'])->name('orders.messages.store');
+});
 Route::middleware(['auth', 'role:buyer,freelancer,admin'])->group(function (): void {
     Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
     Route::get('/orders/{order}/files/{activity}', [OrderController::class, 'download'])->name('orders.download');
@@ -43,7 +48,7 @@ Route::middleware(['auth', 'role:buyer,freelancer,admin'])->group(function (): v
 
 Route::middleware(['auth', 'role:buyer'])->prefix('buyer')->name('buyer.')->group(function (): void {
     Route::get('/dashboard', [BuyerDashboardController::class, 'dashboard'])->name('dashboard');
-    Route::get('/messages', [OrderController::class, 'index'])->name('messages');
+    Route::get('/messages', [OrderMessageController::class, 'index'])->name('messages');
     Route::get('/reviews', [BuyerDashboardController::class, 'reviews'])->name('reviews');
     Route::get('/settings', [BuyerDashboardController::class, 'settings'])->name('settings');
     Route::get('/listings', [BuyerDashboardController::class, 'listings'])->name('listings');
@@ -61,7 +66,7 @@ Route::middleware(['auth', 'role:buyer'])->group(function (): void {
 
 Route::middleware(['auth', 'role:freelancer'])->prefix('freelancer')->name('freelancer.')->group(function (): void {
     Route::get('/dashboard', [FreelancerDashboardController::class, 'index'])->name('dashboard');
-    Route::get('/messages', [OrderController::class, 'index'])->name('messages');
+    Route::get('/messages', [OrderMessageController::class, 'index'])->name('messages');
     Route::get('/listings', [ListingController::class, 'index'])->name('listings');
     Route::resource('listings', ListingController::class)->only(['create', 'store', 'edit', 'update']);
     Route::get('/reviews', [FreelancerDashboardController::class, 'reviews'])->name('reviews');

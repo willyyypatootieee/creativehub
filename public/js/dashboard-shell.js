@@ -1,5 +1,6 @@
-document.addEventListener('DOMContentLoaded', () => {
+export function initializeDashboard() {
     const shell = document.querySelector('[data-kh-shell]');
+    if (!shell) return;
     const sidebar = document.querySelector('[data-kh-sidebar]');
     const backdrop = document.querySelector('[data-kh-backdrop]');
     const mobileToggle = document.querySelector('[data-kh-mobile-toggle]');
@@ -214,4 +215,4 @@ document.addEventListener('DOMContentLoaded', () => {
             form.closest('.kh-modal')?.classList.remove('is-open');
         });
     });
-});
+}

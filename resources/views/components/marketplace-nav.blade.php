@@ -18,7 +18,7 @@
             </div>
         </details>
 
-        <form class="market-search" method="GET" action="{{ route('products.index') }}" role="search">
+        <form class="market-search" method="GET" action="{{ route('products.index') }}" role="search" data-page-form>
             @if ($category)<input type="hidden" name="category" value="{{ $category }}">@endif
             <input type="search" name="search" aria-label="Cari layanan" placeholder="Layanan apa yang kamu cari?" value="{{ $search }}">
             <button type="submit" aria-label="Cari">

@@ -2,20 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\MidtransCheckoutRejected;
 use App\Models\Listing;
 use App\Models\ServiceOrder;
-use App\Payments\MidtransSnapService;
+use App\Payments\MidtransOrderPayment;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 use Illuminate\View\View;
 use RuntimeException;
 
 class CheckoutController extends Controller
 {
     public function __construct(
-        private MidtransSnapService $midtrans,
+        private MidtransOrderPayment $payments,
     ) {}
 
     public function show(Request $request, Listing $product): View
@@ -36,44 +36,24 @@ class CheckoutController extends Controller
             'buyer_notes' => ['nullable', 'string', 'max:1000'],
         ]);
 
-        $grossAmount = $product->price;
-        $platformFee = (int) round($grossAmount * 0.10);
-        $order = ServiceOrder::create([
-            'buyer_id' => $request->user()->id,
-            'catalog_product_id' => $product->id,
-            'listing_id' => $product->id,
-            'freelancer_id' => $product->freelancer_id,
-            'order_number' => 'KH-'.Str::upper(Str::ulid()),
-            'service_name' => $product->title,
-            'service_description' => $product->description,
-            'delivery_days' => $product->delivery_days,
-            'buyer_notes' => $validated['buyer_notes'] ?? null,
-            'gross_amount' => $grossAmount,
-            'platform_fee' => $platformFee,
-            'creator_amount' => $grossAmount - $platformFee,
-        ]);
+        $order = $this->payments->createOrder($request->user(), $product, $validated['buyer_notes'] ?? null);
 
         try {
-            $transaction = $this->midtrans->createTransaction($order->load('buyer'));
-        } catch (ConnectionException $exception) {
-            report($exception);
-
-            return to_route('orders.show', $order)
-                ->with('success', 'Midtrans belum mengonfirmasi sesi pembayaran. Periksa status pesanan sebelum mencoba kembali.');
-        } catch (RuntimeException $exception) {
-            $order->delete();
+            $redirectUrl = $this->payments->startCheckout($order);
+        } catch (MidtransCheckoutRejected $exception) {
+            ServiceOrder::query()->whereKey($order->id)->pending()->delete();
 
             return to_route('checkout.show', $product)
                 ->withErrors(['payment' => $exception->getMessage()])
                 ->withInput($validated);
+        } catch (ConnectionException|RuntimeException $exception) {
+            report($exception);
+
+            return to_route('orders.show', $order)
+                ->with('success', 'Midtrans belum mengonfirmasi sesi pembayaran. Periksa status pesanan sebelum mencoba kembali.');
         }
 
-        $order->update([
-            'snap_token' => $transaction['token'],
-            'snap_redirect_url' => $transaction['redirect_url'],
-        ]);
-
-        return redirect()->away($transaction['redirect_url']);
+        return redirect()->away($redirectUrl);
     }
 
     public function finish(ServiceOrder $order): View

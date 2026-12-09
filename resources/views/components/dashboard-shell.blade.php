@@ -40,9 +40,10 @@
         <title>{{ $title }}</title>
         <link rel="stylesheet" href="{{ asset('css/dashboard-shell.css') }}">
         <link rel="stylesheet" href="{{ asset('css/components/marketplace-nav.css') }}">
+        <x-page-navigation />
         @stack('styles')
     </head>
-    <body>
+    <body data-page-navigation>
         <x-marketplace-nav />
         <div class="kh-shell" data-kh-shell>
             <div class="kh-backdrop" data-kh-backdrop></div>
@@ -140,9 +141,5 @@
             </div>
         </div>
 
-        <script src="https://unpkg.com/lucide@latest"></script>
-        <script>lucide.createIcons();</script>
-        <script src="{{ asset('js/dashboard-shell.js') }}" defer></script>
-        @stack('scripts')
     </body>
 </html>

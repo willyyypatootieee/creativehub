@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\OrderActivity;
 use App\Models\ServiceOrder;
+use App\Services\OrderMessages;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -25,13 +26,7 @@ class OrderController extends Controller
             $orders->where('buyer_id', $user->id);
         }
 
-        $messages = $request->routeIs('*.messages');
-        if ($messages) {
-            $orders->paid()->whereNotNull('freelancer_id')
-                ->with(['activities' => fn ($activities) => $activities->where('type', 'message')->reorder('id', 'desc')->limit(1)]);
-        }
-
-        return view('orders.index', ['orders' => $orders->paginate(20), 'user' => $user, 'messages' => $messages]);
+        return view('orders.index', ['orders' => $orders->paginate(20), 'user' => $user]);
     }
 
     public function show(Request $request, ServiceOrder $order): View
@@ -46,10 +41,18 @@ class OrderController extends Controller
         ]);
     }
 
-    public function update(Request $request, ServiceOrder $order, string $action): RedirectResponse
+    public function update(Request $request, ServiceOrder $order, string $action, OrderMessages $messages): RedirectResponse
     {
         $this->authorizeOrder($request, $order);
         $user = $request->user();
+        if ($action === 'message') {
+            abort_unless(ServiceOrder::query()->chatFor($user)->whereKey($order->id)->exists(), 403);
+            $fields = $request->validate(['body' => ['required', 'string', 'max:3000']]);
+            $messages->send($order, $user, $fields['body']);
+
+            return to_route('orders.show', $order)->with('success', 'Pesan terkirim.');
+        }
+
         $isBuyer = $user->id === $order->buyer_id;
         $isSeller = $user->id === $order->freelancer_id;
         $isAdmin = $user->hasRole('admin');
@@ -62,7 +65,6 @@ class OrderController extends Controller
                 $workStatus = $order->work_status;
 
                 $nextStatus = match ($action) {
-                    'message' => $paid && ($isBuyer || $isSeller) && $order->freelancer_id ? $workStatus : null,
                     'deliver' => $paid && $isSeller && in_array($workStatus, ['in_progress', 'revision_requested'], true) ? 'delivered' : null,
                     'revise' => $paid && $isBuyer && $workStatus === 'delivered' ? 'revision_requested' : null,
                     'accept' => $paid && $isBuyer && $workStatus === 'delivered' ? 'completed' : null,
@@ -76,7 +78,7 @@ class OrderController extends Controller
                 abort_if($nextStatus === null, 403);
 
                 $fields = $request->validate([
-                    'body' => [in_array($action, ['message', 'revise', 'review', 'dispute', 'resume', 'refund', 'payout'], true) ? 'required' : 'nullable', 'string', 'max:3000'],
+                    'body' => [in_array($action, ['revise', 'review', 'dispute', 'resume', 'refund', 'payout'], true) ? 'required' : 'nullable', 'string', 'max:3000'],
                     'delivery' => $action === 'deliver' ? ['required', 'file', 'mimes:zip,pdf,jpg,jpeg,png,webp,mp4', 'max:20480'] : ['exclude'],
                 ]);
 

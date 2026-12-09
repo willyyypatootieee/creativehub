@@ -23,7 +23,7 @@
                 <p class="checkout-error" role="alert">{{ $message }}</p>
             @enderror
 
-            <form action="{{ route('checkout.store', $listing) }}" method="POST">
+            <form action="{{ route('checkout.store', $listing) }}" method="POST" data-full-navigation>
                 @csrf
 
                 <div class="checkout-field">
