@@ -459,3 +459,143 @@
         margin-left: 0;
     }
 }
+<<<<<<< HEAD
+=======
+
+
+/* =================================
+   CREATIVEHUB RESPONSIVE DESIGN
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .products-page,
+    .users-page,
+    .user-detail-page,
+    .product-detail-page,
+    .checkout-page {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .product-detail-container {
+        gap: 25px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .products-page,
+    .users-page,
+    .user-detail-page,
+    .product-detail-page,
+    .checkout-page {
+        padding: 25px 16px 45px;
+    }
+
+    .users-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .user-card {
+        padding: 18px;
+        gap: 13px;
+    }
+
+    .user-card-avatar {
+        width: 52px;
+        height: 52px;
+        min-width: 52px;
+        font-size: 22px;
+    }
+
+    .product-detail-container,
+    .checkout-container {
+        grid-template-columns: 1fr;
+    }
+
+    .product-detail-image img {
+        height: 250px;
+    }
+
+    .product-detail-info h1,
+    .users-heading h1 {
+        font-size: 24px;
+    }
+
+    .user-detail-card,
+    .checkout-form,
+    .checkout-summary {
+        padding: 20px;
+    }
+
+    .user-detail-header {
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .user-avatar {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+        font-size: 25px;
+    }
+
+    .checkout-product img {
+        width: 75px;
+        height: 70px;
+    }
+
+    .checkout-total strong {
+        font-size: 17px;
+    }
+
+
+/* EMPTY STATE */
+
+.empty-state {
+    width: 100%;
+    padding: 55px 20px;
+    text-align: center;
+    background: #faf9fc;
+    border: 1px dashed #d8d0e8;
+    border-radius: 16px;
+    grid-column: 1 / -1;
+}
+
+.empty-state-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.empty-state h3 {
+    margin-bottom: 10px;
+    color: #302b3a;
+    font-size: 20px;
+}
+
+.empty-state p {
+    margin-bottom: 20px;
+    color: #888;
+    font-size: 14px;
+}
+
+.empty-state a {
+    display: inline-block;
+    padding: 11px 22px;
+    border-radius: 8px;
+    background: #7560a8;
+    color: white;
+    text-decoration: none;
+}
+
+}
+>>>>>>> 39c4337 (feat: finalize responsive and error states)
