@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Service;
+use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -17,9 +18,9 @@ class ProductController extends Controller
 
                 $query->where(function ($q) use ($search) {
                     $q->where('title', 'like', "%{$search}%")
-                      ->orWhereHas('user', function ($userQuery) use ($search) {
-                          $userQuery->where('name', 'like', "%{$search}%");
-                      });
+                        ->orWhereHas('user', function ($userQuery) use ($search) {
+                            $userQuery->where('name', 'like', "%{$search}%");
+                        });
                 });
             })
             ->when($request->filled('category'), function ($query) use ($request) {
@@ -29,11 +30,17 @@ class ProductController extends Controller
             ->paginate(12)
             ->withQueryString();
 
-        $categories = \App\Models\Category::where('is_active', true)
+        $categories = Category::where('is_active', true)
             ->orderBy('name')
             ->get();
 
-        return view('products.index', compact('products', 'categories'));
+        return view('products.index', [
+            'products' => $products,
+            'categories' => $categories,
+            'search' => $request->search,
+            'selectedCategory' => $request->category,
+            'sort' => $request->sort,
+        ]);
     }
 
     public function show(int $id): View

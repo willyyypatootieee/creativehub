@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\ServiceOrder;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 class BuyerDashboardController extends Controller
@@ -26,23 +25,23 @@ class BuyerDashboardController extends Controller
         ]);
     }
 
-    public function listings(): RedirectResponse
+    public function listings(): View
     {
-        return redirect()->route('buyer.dashboard', fragment: 'listings');
+        return view('buyer.listings');
     }
 
-    public function messages(): RedirectResponse
+    public function messages(): View
     {
-        return redirect()->route('buyer.dashboard', fragment: 'messages');
+        return view('buyer.messages');
     }
 
-    public function reviews(): RedirectResponse
+    public function reviews(): View
     {
-        return redirect()->route('buyer.dashboard', fragment: 'reviews');
+        return view('buyer.reviews');
     }
 
-    public function settings(): RedirectResponse
+    public function settings(): View
     {
-        return redirect()->route('buyer.dashboard', fragment: 'settings');
+        return view('buyer.settings');
     }
 }
