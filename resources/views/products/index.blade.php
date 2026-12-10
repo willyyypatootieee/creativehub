@@ -89,7 +89,14 @@
                     </a>
                     <h2><a href="{{ route('products.show', $listing) }}">{{ $listing->title }}</a></h2>
                     <p class="market-rating">@if ($listing->reviews_count)<strong>★ {{ number_format($listing->reviews_avg_rating, 1) }}</strong> ({{ $listing->reviews_count }}) @else Belum ada ulasan @endif</p>
-                    <strong class="market-price">Mulai Rp{{ number_format($listing->price, 0, ',', '.') }}</strong>
+                    <div class="market-card-footer">
+                        <strong class="market-price">Mulai Rp{{ number_format($listing->price, 0, ',', '.') }}</strong>
+                        @if (auth()->guest() || auth()->user()?->hasRole('buyer'))
+                            <a class="market-order-button" href="{{ route('checkout.show', $listing) }}">Pesan layanan</a>
+                        @else
+                            <a class="market-order-button market-order-button-secondary" href="{{ route('products.show', $listing) }}">Lihat detail</a>
+                        @endif
+                    </div>
                 </article>
             @empty
                 <div class="market-empty"><h2>Belum ada layanan yang cocok</h2><p>Coba kata kunci lain atau hapus filter.</p><a href="{{ route('products.index') }}">Lihat semua layanan</a></div>

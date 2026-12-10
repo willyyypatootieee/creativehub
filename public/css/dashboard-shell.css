@@ -539,6 +539,16 @@ textarea {
     margin-bottom: 16px;
 }
 
+.kh-status-message {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--kh-green-soft);
+    color: var(--kh-green);
+    font-size: 13px;
+    font-weight: 600;
+}
+
 .kh-card-title {
     margin: 0;
     font-size: 16px;
@@ -984,6 +994,12 @@ textarea {
     color: var(--kh-brand);
 }
 
+.kh-listing-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 .kh-listing-cover-tag {
     position: absolute;
     top: 12px;
@@ -1064,6 +1080,63 @@ textarea {
     justify-content: space-between;
     gap: 10px;
     font-size: 13px;
+}
+
+.kh-inline-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.kh-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 240px;
+    padding: 28px;
+    text-align: center;
+}
+
+.kh-empty-wide {
+    grid-column: 1 / -1;
+    border: 1px dashed var(--kh-border);
+    border-radius: var(--kh-radius);
+    background: var(--kh-surface);
+}
+
+.kh-empty-state > span {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    background: var(--kh-brand-soft);
+    color: var(--kh-brand);
+}
+
+.kh-empty-state > span svg {
+    width: 26px;
+    height: 26px;
+}
+
+.kh-empty-state h2 {
+    margin: 14px 0 6px;
+    font-size: 17px;
+}
+
+.kh-empty-state p {
+    margin: 0 0 18px;
+    color: var(--kh-muted);
+    font-size: 13px;
+}
+
+.kh-pagination {
+    margin-top: 20px;
+}
+
+.kh-pagination .pagination {
+    margin: 0;
 }
 
 /* =========================================================
@@ -1311,6 +1384,32 @@ textarea {
     margin-bottom: 10px;
 }
 
+.kh-review-service {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.kh-review-service a:hover {
+    color: var(--kh-brand);
+}
+
+.kh-review-meta {
+    margin: 4px 0 0;
+    color: var(--kh-subtle);
+    font-size: 12px;
+}
+
+.kh-review-rating {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--kh-amber-soft);
+    color: var(--kh-amber);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
 .kh-review-author {
     display: flex;
     align-items: center;
@@ -1331,6 +1430,97 @@ textarea {
     border-left: 3px solid var(--kh-brand);
     font-size: 13px;
     color: var(--kh-ink);
+}
+
+/* =========================================================
+   ORDER LIST
+   ========================================================= */
+.kh-order-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.kh-order-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 0;
+    border-top: 1px solid var(--kh-border);
+}
+
+.kh-order-card:first-of-type {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.kh-order-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.kh-order-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: var(--kh-brand-soft);
+    color: var(--kh-brand);
+}
+
+.kh-order-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.kh-order-main > div {
+    min-width: 0;
+}
+
+.kh-order-number {
+    margin: 0 0 3px;
+    color: var(--kh-subtle);
+    font-size: 11px;
+}
+
+.kh-order-main h2 {
+    margin: 0;
+    overflow: hidden;
+    font-size: 15px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kh-order-main h2 a:hover {
+    color: var(--kh-brand);
+}
+
+.kh-order-main p:last-child {
+    margin: 4px 0 0;
+    color: var(--kh-muted);
+    font-size: 12px;
+}
+
+.kh-order-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.kh-order-meta > strong {
+    font-size: 14px;
+}
+
+.kh-order-badges {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 5px;
 }
 
 /* =========================================================
@@ -2086,6 +2276,24 @@ textarea {
     .kh-listings-grid,
     .kh-form-grid {
         grid-template-columns: 1fr;
+    }
+
+    .kh-order-card {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .kh-order-meta {
+        align-items: flex-start;
+    }
+
+    .kh-order-badges {
+        justify-content: flex-start;
+    }
+
+    .kh-order-card .kh-btn {
+        width: 100%;
     }
 
     .kh-booking-item {

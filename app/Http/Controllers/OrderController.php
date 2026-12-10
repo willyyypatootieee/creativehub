@@ -18,7 +18,7 @@ class OrderController extends Controller
     public function index(Request $request): View
     {
         $user = $request->user();
-        $orders = ServiceOrder::query()->latest();
+        $orders = ServiceOrder::query()->with(['buyer', 'freelancer'])->latest();
 
         if ($user->hasRole('freelancer')) {
             $orders->where('freelancer_id', $user->id)->whereNotIn('payment_status', ['pending', 'failed']);

@@ -20,6 +20,8 @@ class CatalogPagesTest extends TestCase
         $response->assertSee('Modern Brand Identity Design');
         $response->assertSee('Instagram Growth Strategy');
         $response->assertSee('Studio Aksara');
+        $response->assertSeeText('Pesan layanan');
+        $response->assertSee(route('checkout.show', Listing::query()->where('title', 'Modern Brand Identity Design')->firstOrFail()));
     }
 
     public function test_product_show_displays_a_catalog_entry(): void

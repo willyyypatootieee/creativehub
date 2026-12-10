@@ -28,8 +28,13 @@ class DashboardController extends Controller
 
     public function reviews(Request $request): View
     {
+        $reviews = Review::query()->whereRelation('order', 'freelancer_id', $request->user()->id);
+
         return view('freelancer.reviews', [
-            'reviews' => Review::query()->whereRelation('order', 'freelancer_id', $request->user()->id)->with('order')->latest()->paginate(20),
+            'reviews' => (clone $reviews)->with(['order.buyer', 'order.freelancer'])->latest()->paginate(20),
+            'averageRating' => (float) ((clone $reviews)->avg('rating') ?? 0),
+            'ratingCounts' => (clone $reviews)->selectRaw('rating, count(*) as total')->groupBy('rating')->pluck('total', 'rating'),
+            'reviewCount' => (clone $reviews)->count(),
         ]);
     }
 
