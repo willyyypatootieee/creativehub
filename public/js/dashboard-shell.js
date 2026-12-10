@@ -157,15 +157,23 @@ export function initializeDashboard() {
         const targetSelector = group.dataset.khFilterTarget;
         const pills = [...group.querySelectorAll('[data-filter]')];
         const items = [...document.querySelectorAll(targetSelector)];
+        const emptyState = group.parentElement.querySelector('[data-filter-empty]');
 
         pills.forEach((pill) => {
             pill.addEventListener('click', () => {
                 const value = pill.dataset.filter;
-                pills.forEach((p) => p.classList.toggle('is-active', p === pill));
+                pills.forEach((p) => {
+                    const isActive = p === pill;
+                    p.classList.toggle('is-active', isActive);
+                    p.setAttribute('aria-pressed', String(isActive));
+                });
+                let visibleItems = 0;
                 items.forEach((item) => {
                     const match = value === 'all' || item.dataset.category === value;
                     item.style.display = match ? '' : 'none';
+                    if (match) visibleItems += 1;
                 });
+                if (emptyState) emptyState.hidden = visibleItems > 0;
             });
         });
     });

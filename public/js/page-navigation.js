@@ -35,6 +35,14 @@ function restoreScroll(url, scroll) {
     }
 }
 
+function hasDifferentPageScripts(page) {
+    const signature = (script) => `${script.type}:${script.src || script.textContent.trim()}`;
+    const currentScripts = [...document.head.querySelectorAll('script')].map(signature);
+    const nextScripts = [...page.head.querySelectorAll('script')].map(signature);
+    return currentScripts.length !== nextScripts.length
+        || currentScripts.some((script, index) => script !== nextScripts[index]);
+}
+
 async function prepareStyles(page, signal) {
     const styles = [...document.head.querySelectorAll('link[rel="stylesheet"]:not([data-shared-style])')];
     const incoming = [...page.head.querySelectorAll('link[rel="stylesheet"]:not([data-shared-style])')];
@@ -90,7 +98,12 @@ async function navigate(url, { pop = false, scroll, form, data } = {}) {
         if (destination.origin !== location.origin) throw new Error('External destination');
         if (!response.redirected) destination.hash = url.hash;
         const page = new DOMParser().parseFromString(await response.text(), 'text/html');
-        if (!page.body.hasAttribute('data-page-navigation') || page.body.querySelector('script')) throw new Error('Full navigation required');
+        if (!page.body.hasAttribute('data-page-navigation')
+            || document.body.querySelector('script')
+            || page.body.querySelector('script')
+            || hasDifferentPageScripts(page)) {
+            throw new Error('Full navigation required');
+        }
 
         await prepareStyles(page, request.signal);
         if (request.signal.aborted) return;
