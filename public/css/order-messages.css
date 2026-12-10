@@ -1,0 +1,22 @@
+.order-inbox { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.order-inbox h2 { margin: 0; font-size: 1.05rem; }
+.order-conversations h2 { margin-bottom: 12px; }
+.order-conversations > a { display: grid; gap: 4px; border-radius: 9px; padding: 11px; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.order-conversations > a:hover, .order-conversations > a[aria-current] { background: #f0e9fa; }
+.order-conversations span, .order-conversations small, .order-chat-header p { color: #62596e; font-size: .83rem; }
+.order-chat.kh-card { padding: 0; overflow: hidden; }
+.order-chat-header, .order-chat-history { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 14px 18px; border-bottom: 1px solid #ece6f3; }
+.order-chat-header p { margin: 5px 0 0; overflow-wrap: anywhere; }
+.order-chat-feed { display: flex; flex-direction: column; gap: 12px; min-height: 300px; max-height: 54vh; overflow-y: auto; padding: 18px; background: #faf8fd; }
+.order-chat-bubble { align-self: flex-start; max-width: 85%; border: 1px solid #e6dfef; background: #fff; border-radius: 4px 14px 14px 14px; padding: 9px 13px; overflow-wrap: anywhere; }
+.order-chat-bubble.is-own { align-self: flex-end; border-color: #e4d9f6; background: #efe7fa; border-radius: 14px 4px 14px 14px; }
+.order-chat-bubble strong, .order-chat-bubble time { font-size: .76rem; color: #57456f; }
+.order-chat-bubble p { margin: 4px 0; white-space: pre-wrap; }
+.order-chat-empty { color: #62596e; text-align: center; }
+.order-chat-form { padding: 14px 18px; border-top: 1px solid #ece6f3; }
+.order-chat-form label { display: block; font-weight: 650; margin-bottom: 4px; }
+.order-chat-form > div { display: flex; gap: 10px; align-items: end; }
+.order-chat-form textarea { flex: 1; min-width: 0; padding: 9px; border: 1px solid #d9cde7; border-radius: 8px; resize: vertical; font: inherit; }
+.order-chat-form p { margin: 5px 0 0; color: #62596e; font-size: .83rem; }
+.order-chat-form p:empty { display: none; }
+@media (max-width: 950px) { .order-inbox { grid-template-columns: minmax(0, 1fr); } .order-conversations { max-height: 240px; overflow-y: auto; } }

@@ -1,0 +1,21 @@
+html.is-navigating::before {
+    content: '';
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: 9999;
+    width: 75%;
+    height: 3px;
+    background: #7659b2;
+    transform-origin: left;
+    animation: page-loading 700ms ease-out both;
+    pointer-events: none;
+}
+
+@keyframes page-loading {
+    from { transform: scaleX(.1); }
+    to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.is-navigating::before { animation: none; }
+}
