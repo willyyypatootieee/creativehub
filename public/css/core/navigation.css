@@ -16,7 +16,7 @@
 .navbar-logo {
     color: var(--color-ink);
     font-size: 21px;
-    font-weight: 900;
+    font-weight: 600;
     letter-spacing: -1.2px;
     text-decoration: none;
 }
@@ -34,7 +34,7 @@
 .navbar-links a {
     color: var(--color-muted);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
 }
 
@@ -51,7 +51,7 @@
     color: #fff;
     background: var(--color-brand);
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 600;
     text-decoration: none;
     cursor: pointer;
 }

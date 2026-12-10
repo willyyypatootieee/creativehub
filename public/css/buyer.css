@@ -23,7 +23,7 @@
     margin-bottom: 45px;
     color: #25232b;
     font-size: 23px;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: -0.8px;
     text-decoration: none;
 }
@@ -34,7 +34,7 @@
 
 .sidebar-label {
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     color: #aaa;
     letter-spacing: 1.5px;
     margin-bottom: 15px;
@@ -77,7 +77,7 @@
     font-size: 11px;
     letter-spacing: 2px;
     color: #7560a8;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .dashboard-header h1 {
@@ -376,7 +376,7 @@
 .empty-state a {
     color: #685196;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
 }
 
@@ -419,7 +419,7 @@
     padding: 5px 9px;
     border-radius: 999px;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     white-space: nowrap;
 }
 

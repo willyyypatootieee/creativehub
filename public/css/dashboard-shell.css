@@ -35,7 +35,7 @@ body {
     padding: 0;
     background: var(--kh-bg);
     color: var(--kh-ink);
-    font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+    font-family: "Google Sans Flex", "Google Sans", ui-sans-serif, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -94,7 +94,7 @@ textarea {
     align-items: center;
     gap: 10px;
     font-size: 20px;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: -0.6px;
     color: var(--kh-ink);
     white-space: nowrap;
@@ -110,7 +110,7 @@ textarea {
     display: grid;
     place-items: center;
     font-size: 14px;
-    font-weight: 800;
+    font-weight: 600;
     flex-shrink: 0;
 }
 
@@ -157,7 +157,7 @@ textarea {
     display: grid;
     place-items: center;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     flex-shrink: 0;
 }
 
@@ -168,7 +168,7 @@ textarea {
 .kh-role-meta strong {
     display: block;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -183,7 +183,7 @@ textarea {
 
 .kh-nav-label {
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 1px;
     text-transform: uppercase;
     color: var(--kh-subtle);
@@ -234,7 +234,7 @@ textarea {
     background: var(--kh-brand);
     color: #fff;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .kh-sidebar-footer {
@@ -385,7 +385,7 @@ textarea {
     border-radius: 10px;
     border: 1px solid transparent;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
     transition: 0.15s;
     white-space: nowrap;
@@ -470,7 +470,7 @@ textarea {
     display: grid;
     place-items: center;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 600;
 }
 
 .kh-user-chip-name {
@@ -503,7 +503,7 @@ textarea {
 .kh-kicker {
     margin: 0 0 4px;
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: 1.4px;
     text-transform: uppercase;
     color: var(--kh-brand);
@@ -512,7 +512,7 @@ textarea {
 .kh-page-head h1 {
     margin: 0;
     font-size: 26px;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: -0.5px;
 }
 
@@ -542,7 +542,7 @@ textarea {
 .kh-card-title {
     margin: 0;
     font-size: 16px;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .kh-link {
@@ -615,7 +615,7 @@ textarea {
 
 .kh-stat-label {
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--kh-ink);
     display: block;
 }
@@ -633,14 +633,14 @@ textarea {
 
 .kh-stat-value {
     font-size: 24px;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: -0.5px;
     margin: 0;
 }
 
 .kh-trend {
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     display: inline-flex;
     align-items: center;
     gap: 3px;
@@ -686,7 +686,7 @@ textarea {
 
 .kh-calendar-head strong {
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .kh-calendar-nav {
@@ -711,7 +711,7 @@ textarea {
 
 .kh-calendar-weekdays span {
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--kh-subtle);
     padding-bottom: 6px;
 }
@@ -805,7 +805,7 @@ textarea {
 .kh-booking-info h3 {
     margin: 0 0 4px;
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 600;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -833,7 +833,7 @@ textarea {
     padding: 4px 10px;
     border-radius: 999px;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .kh-badge.is-paid,
@@ -879,7 +879,7 @@ textarea {
 .kh-promo-card h3 {
     margin: 0 0 8px;
     font-size: 16px;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .kh-promo-card p {
@@ -912,7 +912,7 @@ textarea {
     display: grid;
     place-items: center;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     flex-shrink: 0;
 }
 
@@ -935,7 +935,7 @@ textarea {
 .kh-mini-msg-body strong {
     display: block;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .kh-mini-msg-body p {
@@ -992,7 +992,7 @@ textarea {
     border-radius: 999px;
     background: rgb(255 255 255 / 92%);
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--kh-ink);
 }
 
@@ -1029,7 +1029,7 @@ textarea {
 .kh-listing-title-row h3 {
     margin: 0;
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .kh-rating-inline {
@@ -1037,7 +1037,7 @@ textarea {
     align-items: center;
     gap: 4px;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--kh-ink);
     white-space: nowrap;
 }
@@ -1229,7 +1229,7 @@ textarea {
     background: var(--kh-surface);
     color: var(--kh-muted);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
     transition: 0.15s;
 }
@@ -1258,7 +1258,7 @@ textarea {
 .kh-rating-big strong {
     display: block;
     font-size: 40px;
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1;
 }
 
@@ -1359,7 +1359,7 @@ textarea {
     background: transparent;
     color: var(--kh-muted);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     text-align: left;
     cursor: pointer;
 }
@@ -1416,7 +1416,7 @@ textarea {
 
 .kh-field label {
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--kh-ink);
 }
 
@@ -1581,7 +1581,7 @@ textarea {
     margin: 0 0 18px;
     color: #d2c4ed;
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: 1.25px;
 }
 
@@ -1597,7 +1597,7 @@ textarea {
     max-width: 650px;
     margin: 0;
     font-size: clamp(32px, 4.5vw, 52px);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -2.3px;
     line-height: 1.04;
 }
@@ -1624,7 +1624,7 @@ textarea {
     align-items: center;
     gap: 8px;
     font-size: 12px;
-    font-weight: 750;
+    font-weight: 600;
     text-decoration: none;
     transition: transform 0.18s ease, background 0.18s ease;
 }
@@ -1670,7 +1670,7 @@ textarea {
     padding-bottom: 12px;
     color: #d2c4ed;
     font-size: 9px;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: 1px;
 }
 
@@ -1710,7 +1710,7 @@ textarea {
     border-top: 1px solid rgb(255 255 255 / 13%);
     color: #f3d9a1;
     font-size: 10px;
-    font-weight: 750;
+    font-weight: 600;
 }
 
 .kh-seller-hero-decoration {
@@ -1766,7 +1766,7 @@ textarea {
     margin: 0 0 4px;
     color: var(--kh-subtle);
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: 0.9px;
     text-transform: uppercase;
 }
@@ -1815,7 +1815,7 @@ textarea {
     overflow: hidden;
     color: var(--kh-ink);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -1852,7 +1852,7 @@ textarea {
     color: var(--kh-muted);
     background: transparent;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
     transition: color 0.15s ease, background 0.15s ease;
 }
@@ -1880,7 +1880,7 @@ textarea {
     color: var(--kh-muted);
     background: var(--kh-bg);
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .kh-seller-listing-status.is-published {
@@ -1937,7 +1937,7 @@ textarea {
     margin-top: 9px;
     color: var(--kh-brand);
     font-size: 11px;
-    font-weight: 750;
+    font-weight: 600;
 }
 
 .kh-seller-filter-empty {

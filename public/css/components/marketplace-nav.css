@@ -1,7 +1,7 @@
 .market-header { position: relative; z-index: 10; border-bottom: 1px solid #e8e7ec; background: #fff; color: #262338; }
 .market-nav { width: min(100% - 48px, 1040px); margin-inline: auto; min-height: 72px; display: flex; align-items: center; gap: 24px; font-size: .93rem; }
 .market-nav a { color: inherit; text-decoration: none; }
-.market-logo { font-size: 1.7rem; font-weight: 850; letter-spacing: -.09em; }
+.market-logo { font-size: 1.7rem; font-weight: 600; letter-spacing: -.09em; }
 .market-logo span { color: #7659b2; }
 .market-categories { position: relative; white-space: nowrap; }
 .market-categories summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 7px; }
@@ -14,7 +14,7 @@
 .market-search input[type="search"] { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid #d9d6e2; border-radius: 5px 0 0 5px; font: inherit; }
 .market-search button { display: grid; place-items: center; border: 0; background: #262338; color: white; padding-inline: 16px; border-radius: 0 5px 5px 0; cursor: pointer; }
 .market-nav-links { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
-.market-nav .market-nav-button { padding: 9px 14px; border-radius: 5px; background: #29253d; color: #fff; font-weight: 650; }
+.market-nav .market-nav-button { padding: 9px 14px; border-radius: 5px; background: #29253d; color: #fff; font-weight: 600; }
 .market-nav-logout { padding: 6px 0; background: transparent; color: inherit; border: 0; font: inherit; cursor: pointer; }
 .market-nav-links a:not(.market-nav-button):hover, .market-nav-logout:hover { color: #5f4696; text-decoration: underline; }
 

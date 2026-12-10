@@ -14,7 +14,7 @@
 .order-chat-bubble p { margin: 4px 0; white-space: pre-wrap; }
 .order-chat-empty { color: #62596e; text-align: center; }
 .order-chat-form { padding: 14px 18px; border-top: 1px solid #ece6f3; }
-.order-chat-form label { display: block; font-weight: 650; margin-bottom: 4px; }
+.order-chat-form label { display: block; font-weight: 600; margin-bottom: 4px; }
 .order-chat-form > div { display: flex; gap: 10px; align-items: end; }
 .order-chat-form textarea { flex: 1; min-width: 0; padding: 9px; border: 1px solid #d9cde7; border-radius: 8px; resize: vertical; font: inherit; }
 .order-chat-form p { margin: 5px 0 0; color: #62596e; font-size: .83rem; }

@@ -15,14 +15,14 @@
 .products-header .subtitle {
     color: #777;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 2px;
 }
 
 .products-header h1 {
     font-size: 38px;
     margin: 12px 0;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .products-header p {
@@ -98,7 +98,7 @@
     margin-top: 14px;
     color: #7560a8;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .product-bottom {
@@ -360,13 +360,13 @@
     background: #eeeaf8;
     color: #7560a8;
     font-size: 35px;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .user-label {
     color: #7560a8;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 1px;
 }
 
@@ -388,7 +388,7 @@
 
 .user-rating span:first-child {
     color: #e5a52d;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .user-rating span:last-child {
@@ -467,7 +467,7 @@
 .users-subtitle {
     color: #7560a8;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 2px;
 }
 
@@ -513,7 +513,7 @@
     background: #eeeaf8;
     color: #7560a8;
     font-size: 27px;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .user-card-info {
@@ -748,7 +748,7 @@
 .error-number {
     color: #7560a8;
     font-size: clamp(75px, 15vw, 130px);
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1;
 }
 

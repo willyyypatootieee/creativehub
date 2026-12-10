@@ -17,7 +17,7 @@
     margin: 0;
     color: #9d8ed2;
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: 1.8px;
 }
 .hero-copy h1 {
@@ -53,7 +53,7 @@
     background: #b9ff62;
     color: #272336;
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 600;
     text-decoration: none;
 }
 .text-link {
@@ -62,7 +62,7 @@
     gap: 7px;
     color: inherit;
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 600;
     text-decoration: none;
 }
 .hero-meta {
@@ -71,7 +71,7 @@
     margin-top: 70px;
     color: #aaa3bc;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
 }
 .hero-collage {
     position: relative;
@@ -90,7 +90,7 @@
     background: #b9ff62;
     color: #272336;
     font-size: 31px;
-    font-weight: 900;
+    font-weight: 600;
     letter-spacing: -2px;
     line-height: 0.85;
 }
@@ -117,7 +117,7 @@
     border-radius: 50%;
     text-align: center;
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1.1;
     transform: rotate(14deg);
 }
@@ -194,7 +194,7 @@
 }
 .work-tile span {
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 600;
 }
 .work-tile > svg {
     width: 34px;
@@ -249,7 +249,7 @@
 .process-section li span {
     color: #b9ff62;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 600;
 }
 .process-section h3 {
     margin: 0;

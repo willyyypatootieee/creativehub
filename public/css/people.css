@@ -47,7 +47,7 @@
     color: #fff;
     background: linear-gradient(135deg, var(--color-brand), #b092dd);
     font-size: 22px;
-    font-weight: 800;
+    font-weight: 600;
 }
 .person-location,
 .person-footer,
@@ -80,7 +80,7 @@
     padding-top: 16px;
     border-top: 1px solid var(--color-border);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
 }
 .person-footer span {
     display: inline-flex;
